@@ -1,0 +1,73 @@
+﻿@model List<Model.Employee>
+
+<div class="d-flex justify-content-between mb-2">
+    <div>
+        <button id="time-filter-all" class="btn btn-primary time-filter-btn" data-filter="all">
+            <i class="fa-solid fa-users"></i> <span class="d-none d-md-inline-block ms-1">All</span>
+        </button>
+        <button id="time-filter-week" class="btn btn-outline-primary time-filter-btn" data-filter="week">
+            <i class="fa-solid fa-calendar-week"></i> <span class="d-none d-md-inline-block ms-1">Worked Week</span>
+        </button>
+        <button id="time-filter-day" class="btn btn-outline-primary time-filter-btn" data-filter="day">
+            <i class="fa-solid fa-calendar-day"></i> <span class="d-none d-md-inline-block ms-1">Worked Day</span>
+        </button>
+    </div>
+</div>
+
+<input id="employeeSearch" class="form-control mb-2" placeholder="Search Employees" />
+
+<div style="max-height: 333px; overflow-y: auto;">
+    <table id="employeeList" class="table">
+        <thead>
+            <tr>
+                <th>Emp. #</th>
+                <th>Full Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var employee in Model)
+            {
+                <tr class="employee-row"
+                    data-employeeid="@employee.EmployeeID"
+                    data-employeename="@employee.FullName">
+                    <td>
+                        <span class="fw-bold">@employee.EmployeeID</span>
+                    </td>
+                    <td>
+                        @employee.FullName
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).on("click", ".employee-row", function () {
+        $(".employee-row").children().each(function () {
+            $(this).removeClass("selected-emp bg-primary text-white");
+        });
+        $(this).children().each(function () {
+            $(this).addClass("selected-emp bg-primary text-white");
+        });
+
+        selectedEmployee = $(this).data("employeeid");
+    });
+</script>
+
+<script>
+    $(document).on("input", "#employeeSearch", function () {
+        query = $(this).val().toLowerCase().trim();
+
+        filterEmployees();
+    });
+
+    $(document).on("click", ".time-filter-btn", function () {
+        $(".time-filter-btn").removeClass("btn-primary").addClass("btn-outline-primary");
+        $(this).removeClass("btn-outline-primary").addClass("btn-primary");
+
+        currentFilter = $(this).data("filter");
+
+        filterEmployees();
+    });
+</script>

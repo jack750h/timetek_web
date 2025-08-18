@@ -1,0 +1,16 @@
+C:\Projects\Kildaire\KildareTimeWin\Model\bin\Release\Model.dll
+C:\Projects\Kildaire\KildareTimeWin\Model\bin\Release\Model.pdb
+C:\Projects\Kildaire\KildareTimeWin\Model\obj\Release\Model.csproj.AssemblyReference.cache
+C:\Projects\Kildaire\KildareTimeWin\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
+C:\Projects\Kildaire\KildareTimeWin\Model\obj\Release\Model.dll
+C:\Projects\Kildaire\KildareTimeWin\Model\obj\Release\Model.pdb
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\bin\Release\Model.dll.config
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\bin\Release\Model.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\bin\Release\Model.pdb
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\bin\Release\System.Numerics.Vectors.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\bin\Release\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.csproj.AssemblyReference.cache
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.csproj.Up2Date
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.pdb

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Model.Diagnosis>
+
+@{
+    ViewBag.Title = "Diagnostic Menu";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "DiagnosticMenu", "Scan", null, new { @class = "btn btn-danger" })
+        <h2>Diagnostic Menu</h2>
+        <br />
+        <table class="table table-dark table-striped">
+            <tr>
+                <th class="text-center">
+                    Diagnostic Messages
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                if (item.Diag_Type == 1)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Diag_Message)
+                        </td>
+                    </tr>
+                }
+                else if (item.Diag_Type == 2 && item.Diag_Message == "None")
+                {
+                    <tr class="table-success">
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Diag_Message)
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    <tr class="table-danger">
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Diag_Message)
+                        </td>
+                    </tr>
+                }
+            }
+
+        </table>
+    </div>
+</div>

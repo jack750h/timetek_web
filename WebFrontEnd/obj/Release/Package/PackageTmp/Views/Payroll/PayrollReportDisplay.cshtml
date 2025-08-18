@@ -1,0 +1,22 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Payroll Report";
+}
+<br />
+<div class="card border-danger border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "SelectPayWeek", "Payroll", null, new { @class = "btn btn-danger" })
+        @if ((int)ViewBag.Count > 0)
+        {
+            <br />
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+            </div>
+        }
+        else
+        {
+            <br />
+            <h3>There are no results.</h3>
+        }
+    </div>
+</div>

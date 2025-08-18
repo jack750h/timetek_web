@@ -1,0 +1,205 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    var employees = ViewBag.EmployeeList as List<Model.Employee>;
+}
+<script>
+    let selectedDate = new Date();
+    let selectedEmployee = null;
+
+    let currentFilter = "all";
+    let query = null;
+
+    let emplNoList = null;
+</script>
+
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+                <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+            </a>
+            <div class="d-flex justify-content-end gap-2">
+                <button id="getLastScan" class="btn btn-success">
+                    <i class="fa-solid fa-history"></i> <span class="d-none d-md-inline-block ms-1">Get Last Scan</span>
+                </button>
+                <button id="goToToday" class="btn btn-success">
+                    <i class="fa-solid fa-forward-fast"></i> <span class="d-none d-md-inline-block ms-1">Go to Today</span>
+                </button>
+            </div>
+        </div>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-chart-line sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="row">
+            <div class="col-md-6">
+                @Html.Partial("_Calendar")
+            </div>
+            <div class="col-md-6">
+                @Html.Partial("_EmployeeList", employees)
+            </div>
+        </div>
+
+        <div id="hoursCards" class="row gap-1 justify-content-center"></div>
+    </div>
+</div>
+
+<script>
+    $(document).on("click", ".calendar-day, .employee-row", getWeekHours);
+
+    $("#getLastScan").click(function () {
+        getLastScan();
+    });
+
+    $("#goToToday").click(function () {
+        let now = new Date();
+        renderCalendar(now, now);
+    })
+
+    function getWeekHours() {
+        if (selectedDate && selectedEmployee) {
+            console.log(selectedDate);
+            console.log(selectedEmployee);
+
+            $("#hoursCards").empty();
+
+            $.ajax({
+                url: '@Url.Action("GetWeekHours", "Dashboard")',
+                method: "GET",
+                contentType: "application/json",
+                data: { date: selectedDate.toISOString().split('T')[0], employeeID: selectedEmployee },
+                success: function (response) {
+                    console.log(response);
+                    if (response.success) {
+                        response.data.forEach(item => {
+                            if (item.Date && typeof item.Date === "string" && item.Date.startsWith("/Date(")) {
+                                const timestamp = parseInt(item.Date.replace("/Date(", "").replace(")/", ""), 10);
+                                item.Date = new Date(timestamp).toISOString();
+                            }
+                        });
+
+                        if (response.data.length > 0) {
+                            $.ajax({
+                                url: '@Url.Action("HoursCardList", "Dashboard")',
+                                method: "POST",
+                                contentType: "application/json",
+                                data: JSON.stringify(response.data),
+                                success: function (html) {
+                                    $("#hoursCards").html(html);
+                                },
+                                error: function () {
+                                    errorMessage("An error occurred while rendering hours card.");
+                                }
+                            });
+                        }
+                        else {
+                            $("#hoursCards").html($(`<div class="alert alert-dark text-center">No hours found for this week.</div>`))
+                        }
+                    }
+                },
+                error: function () {
+                    errorMessage("An error occurred while fetching week hours. Please try again later.");
+                }
+            });
+        }
+        else {
+            $("#hoursCards").html("");
+        }
+    }
+
+    function getLastScan() {
+        $.ajax({
+            url: '@Url.Action("GetLastScan", "Dashboard")',
+            method: "GET",
+            contentType: "application/json",
+            success: function (response) {
+                if (response.success) {
+                    console.log(response.data);
+
+                    if (response.data == null) {
+                        errorMessage("No scans found in the system.");
+                    }
+                    else {
+                        var lastDate = convertDate(response.data);
+                        renderCalendar(lastDate, lastDate);
+                        getWeekHours();
+                    }
+                }
+            },
+            error: function () {
+                errorMessage("An error occurred while fetching the last scan. Please try again later.");
+            }
+        });
+    }
+</script>
+
+<script>
+    function filterEmployees() {
+    emplNoList = null;
+
+    let fetchURL = null;
+    switch (currentFilter) {
+        case "day":
+            fetchURL = "@Url.Action("GetWorkedDay", "Dashboard")";
+            break;
+        case "week":
+            fetchURL = "@Url.Action("GetWorkedWeek", "Dashboard")";
+            break;
+        default:
+            fetchURL = null;
+            break;
+    }
+
+    $(".employee-row").each(function () {
+        let show = true;
+
+        let id = String($(this).data("employeeid")).toLowerCase().trim();
+        let name = String($(this).data("employeename")).toLowerCase().trim();
+        let query = $("#employeeSearch").val().toLowerCase().trim();
+
+        if (query && (!id.includes(query) && !name.includes(query))) {
+            show = false;
+        }
+
+        $(this).data("show", show);
+    });
+
+    if (fetchURL !== null && selectedDate) {
+        $.ajax({
+            url: fetchURL,
+            method: "GET",
+            contentType: "application/json",
+            data: { date: selectedDate.toISOString().split('T')[0] },
+            success: function (response) {
+                if (response.success) {
+                    emplNoList = response.data.map(e => String(e).toLowerCase().trim());
+
+                    $(".employee-row").each(function () {
+                        let show = $(this).data("show");
+
+                        let id = String($(this).data("employeeid")).toLowerCase().trim();
+
+                        if (currentFilter !== "all" && $.inArray(id, emplNoList) === -1) {
+                            show = false;
+                        }
+
+                        $(this).toggle(show);
+                    });
+                }
+            },
+            error: function () {
+                errorMessage("An error occurred while fetching employees. Please try again later.");
+            }
+        });
+    } else {
+        $(".employee-row").each(function () {
+            $(this).toggle($(this).data("show"));
+        });
+    }
+}
+
+</script>

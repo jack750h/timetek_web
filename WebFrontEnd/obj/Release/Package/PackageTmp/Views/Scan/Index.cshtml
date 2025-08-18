@@ -1,0 +1,67 @@
+﻿@{
+    ViewBag.Title = "Scans";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Scan Module</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-barcode fa-3x"></i>
+                    @Html.ActionLink("Go", "DateEmplSelect", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Raw Scans</h5>
+                    <p class="card-text">View, add, edit, and delete raw scans for a specified employee for a specified pay week.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="far fa-object-group fa-3x"></i>
+                    @Html.ActionLink("Go", "GroupDateSelect", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Group Raw Scans</h5>
+                    <p class="card-text">View, add, edit, and delete raw scans for a specified pay week.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-history fa-3x"></i>
+                    @Html.ActionLink("Go", "GetLatestInfo", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Latest Raw Scans</h5>
+                    <p class="card-text">View the most recent raw scans.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-bug fa-3x"></i>
+                    @Html.ActionLink("Go", "ScanExceptions", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Scan Exceptions</h5>
+                    <p class="card-text">View and delete scan exceptions.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-clock-rotate-left fa-3x"></i>
+                    @Html.ActionLink("Go", "GetScanQueue", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Scan Queue</h5>
+                    <p class="card-text">View scan queue.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-spaghetti-monster-flying fa-3x"></i>
+                    @Html.ActionLink("Go", "DiagnosticMenu", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Diagnostic Menu</h5>
+                    <p class="card-text">View diagnostic menu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

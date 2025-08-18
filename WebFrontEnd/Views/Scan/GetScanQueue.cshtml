@@ -1,0 +1,63 @@
+﻿@model IEnumerable<Model.ScanQueue>
+
+@{
+    ViewBag.Title = "Scan Queue";
+}
+<div class="card border-danger border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Scan", null, new { @class = "btn btn-danger" })
+        <h2>Scan Queue</h2>
+        <br />
+        <table class="table table-striped table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.EmplName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ScaniTime)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ScanDate)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.JobNo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.WorkDay)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmplName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.InsDateTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.InsDateTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.JobNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.WorkDay)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Go to Scans", "ViewRawScans", "Scan", new { emplNo = item.EmplNo, date = item.PayWeekNo }, new { @class="btn btn-primary" })
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>

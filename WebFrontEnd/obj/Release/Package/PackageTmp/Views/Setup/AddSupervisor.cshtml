@@ -1,0 +1,45 @@
+﻿@model Model.Supervisor
+
+@{
+    ViewBag.Title = "Add Supervisor";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("ViewSupervisors")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-user sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="text-danger text-center my-2">
+                @ViewBag.Msg
+            </div>
+
+            <div class="form-horizontal w-75 mx-auto flex-row row justify-content-center">
+                <div class="col-12 col-md-6 mb-2">
+                    @Html.LabelFor(model => model.EmplNo, htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownListFor(model => model.EmplNo, new SelectList(ViewBag.Emps, "EmployeeID", "FullName"), "-- Select an Employee --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.EmplNo, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex flex-row justify-content-center my-4">
+                    <a href="@Url.Action("ViewSupervisors")" class="btn btn-secondary mx-3">
+                        <i class="fa-solid fa-times me-2"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success mx-3">
+                        <i class="fa-solid fa-plus me-2"></i> Submit
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

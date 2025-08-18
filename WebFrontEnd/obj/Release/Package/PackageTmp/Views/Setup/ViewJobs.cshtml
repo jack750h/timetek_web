@@ -1,0 +1,325 @@
+﻿@model IEnumerable<Model.Job>
+
+@{
+    ViewBag.Title = "View Jobs";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-briefcase sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="d-flex justify-content-between mb-3">
+            <a class="btn btn-success" href="@Url.Action("AddJob")">
+                <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Job</span>
+            </a>
+
+            <button id="filterDropdown_Button" class="btn btn-secondary">
+                <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
+            </button>
+        </div>
+
+        <div id="filterDropdown" class="card mb-4" style="display: none;">
+            <div class="d-flex flex-row row p-1 my-2 mx-2 mx-lg-3 justify-content-center">
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Job #", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("JobIDQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "jobIDQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Description", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("DescriptionQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "descriptionQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Department", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("DepartmentQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "departmentQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Job Key #", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("JobKeyNoQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "jobKeyNoQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Location", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("LocationQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "locationQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Enabled?", htmlAttributes: new { @class = "control-label search-text" })
+                    @Html.DropDownList("EnabledQuery",
+                    new List<SelectListItem>
+                        {
+                        new SelectListItem { Text = "Yes", Value = "Y" },
+                        new SelectListItem { Text = "No", Value = "N" }
+                        }, "All", new { @class = "form-control search-text", @id = "enabledQuery" })
+                </div>
+                <div class="col-6 d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                    <button id="clearFilters_Button" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom me-2"></i>Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Count() > 0)
+        {
+            <div id="input-templates" style="display:none;">
+                @Html.TextBoxFor(model => Model.First().Description, new { @id = "template-Description", @class = "template-input" })
+                @Html.TextBoxFor(model => Model.First().FKeyNo, new { @id = "template-FKeyNo", @class = "template-input" })
+            </div>
+
+            <div style="width:100%; height:50vh; overflow:scroll;">
+                <table class="table">
+                    <thead>
+                        <tr class="sticky-top">
+                            <th>
+                                @Html.DisplayNameFor(model => model.JobID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Description) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Department)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FKeyNo) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Location)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Enabled) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            <th style="position: sticky; right: 0;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr data-JobID="@item.JobID">
+                                <td>
+                                    <span name="JobID">@Html.DisplayFor(modelItem => item.JobID)</span>
+                                </td>
+                                <td>
+                                    <span name="Description" class="editable">@Html.DisplayFor(modelItem => item.Description)</span>
+                                </td>
+                                <td>
+                                    <span name="DepartmentNo" class="d-none hidden">@Html.DisplayFor(modelItem => item.DepartmentNo)</span>
+                                    <span name="Department">@Html.DisplayFor(modelItem => item.Department)</span>
+                                </td>
+                                <td>
+                                    <span name="FKeyNo" class="editable">@Html.DisplayFor(modelItem => item.FKeyNo)</span>
+                                </td>
+                                <td>
+                                    <span name="LocationId" class="d-none hidden">@Html.DisplayFor(modelItem => item.LocationId)</span>
+                                    <span name="Location">@Html.DisplayFor(modelItem => item.Location)</span>
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input name="Enabled" class="form-check-input enable-check" type="checkbox" role="switch" @(item.Enabled ? "checked" : "")>
+                                    </div>
+                                </td>
+                                <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                    <a class="btn btn-warning" href="@Url.Action("EditJob", new { id = item.JobID })">
+                                        <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-dark text-center">No jobs found.</div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // #region Filtering
+        $(document).on("click", "#filterDropdown_Button", function (e) {
+            e.preventDefault();
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("input", ".search-text", function () {
+            const jobIDQuery = $("#jobIDQuery").val().toLowerCase().trim();
+            const descriptionQuery = $("#descriptionQuery").val().toLowerCase().trim();
+            const departmentQuery = $("#departmentQuery").val().toLowerCase().trim();
+            const jobKeyNoQuery = $("#jobKeyNoQuery").val().toLowerCase().trim();
+            const locationQuery = $("#locationQuery").val().toLowerCase().trim();
+            const enabledQuery = $("#enabledQuery").val();
+
+            console.log(enabledQuery);
+
+            $("tbody tr").each(function () {
+                const $row = $(this);
+                const jobID = $row.find("span[name='JobID']").text().toLowerCase().trim();
+                const description = $row.find("span[name='Description']").text().toLowerCase().trim();
+                const department = $row.find("span[name='Department']").text().toLowerCase().trim();
+                const jobKeyNo = $row.find("span[name='FKeyNo']").text().toLowerCase().trim();
+                const location = $row.find("span[name='Location']").text().toLowerCase().trim();
+                const isEnabled = $row.find("input[name='Enabled']").prop("checked");
+
+                let show = true;
+
+                if (jobIDQuery && !jobID.includes(jobIDQuery)) {
+                    show = false;
+                }
+
+                if (descriptionQuery && !description.includes(descriptionQuery)) {
+                    show = false;
+                }
+
+                if (departmentQuery && !department.includes(departmentQuery)) {
+                    show = false;
+                }
+
+                if (jobKeyNoQuery && !jobKeyNo.includes(jobKeyNoQuery)) {
+                    show = false;
+                }
+
+                if (locationQuery && !location.includes(locationQuery)) {
+                    show = false;
+                }
+
+                if (!!enabledQuery) {
+                    const enabledBool = enabledQuery === "Y";
+                    if (isEnabled !== enabledBool) {
+                        show = false;
+                    }
+                }
+
+                $row.toggle(show);
+            });
+        });
+
+        $(document).on("click", "#clearFilters_Button", function () {
+            $("#jobIDQuery").val("");
+            $("#descriptionQuery").val("");
+            $("#departmentQuery").val("");
+            $("#jobKeyNoQuery").val("");
+            $("#locationQuery").val("");
+            $("#enabledQuery").val("");
+
+            $("tbody tr").show();
+        });
+        // #endregion
+
+        // #region Live Editing
+        $(document).on("click", ".editable", function () {
+            const name = $(this).attr("name");
+            const currentText = $(this).text().trim();
+
+            const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
+            $template.val(currentText).addClass("editable-input");
+
+            $(this).replaceWith($template);
+            $template.focus().select();
+        });
+
+        function isValidInput($input) {
+            const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
+            $('body').append($form);
+
+            $.validator.unobtrusive.parse($form);
+
+            const validator = $form.validate();
+            const isValid = $form.valid();
+            const errors = validator.errorList;
+
+            if (!isValid) {
+                errors.forEach(error => {
+                    errorMessage(error.message);
+                });
+            }
+
+            $form.remove();
+            return isValid;
+        }
+
+        $(document).on("blur", ".editable-input", function () {
+            setTimeout(() => {
+                sendRowData($(this));
+            }, 0);
+        });
+
+        $(document).on("keydown", ".editable-input", function (e) {
+            if (e.key === "Enter") {
+                $(this).blur();
+            }
+        });
+
+        $(document).on("change", ".enable-check", function () {
+            const $checkbox = $(this);
+            const $row = $checkbox.closest("tr");
+
+            sendRowData($checkbox);
+        });
+
+        function sendRowData($input) {
+            if (!isValidInput($input)) {
+                $input.focus();
+                return;
+            }
+
+            const $row = $input.closest("tr");
+            const jobID = $row.attr("data-JobID");
+            const data = { JobID: jobID };
+
+            const inputName = $input.attr("name");
+            const inputValue = $input.val();
+            data[inputName] = inputValue;
+
+            $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).text().trim();
+                data[name] = value;
+            });
+
+            $row.find(".hidden").each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).text().trim();
+                data[name] = value;
+            });
+
+            $row.find("input[type='checkbox']").each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).prop("checked");
+                data[name] = value;
+            });
+
+            $.ajax({
+                url: '@Url.Action("SaveJob", "Setup")',
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function (response) {
+                    if (response.success) {
+                        if ($input.attr("type") != "checkbox") {
+                            const escapedText = $('<div>').text(inputValue).html();
+                            const isNumber = $input.attr("type") === "number";
+                            const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
+                            $input.replaceWith($span);
+                        }
+                    } else {
+                        errorMessage(response.message);
+                        $input.focus();
+                    }
+                },
+                error: function () {
+                    errorMessage("An error occurred while saving.");
+                    $input.focus();
+                }
+            });
+        }
+        // #endregion
+    });
+</script>

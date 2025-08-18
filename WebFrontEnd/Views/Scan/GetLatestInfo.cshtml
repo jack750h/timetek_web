@@ -1,0 +1,85 @@
+﻿@using Model
+@{
+    ViewBag.Title = "Latest Info";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Scan", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Latest Scans</h2>
+        <br /><br />
+        <div class="card border-danger">
+            <div class="card-body">
+                <h3 class="text-center">Most Recent Scans</h3>
+                <h5 class="text-center">Pay Week: #@ViewBag.PayWeek</h5>
+                <h6 class="text-center">from @ViewBag.Start to @ViewBag.End</h6>
+                <div style="width: 100%; height: 60vh; overflow-y: scroll; border-radius: 10px 10px 10px 10px; ">
+                    <table class="table table-striped table-dark">
+                        <tr>
+                            <th>
+                                Employee # - Name / Card Number
+                            </th>
+                            <th>
+                                Status
+                            </th>
+                            <th>
+                                Scan Time
+                            </th>
+                            <th>
+                                Scan Date
+                            </th>
+                            <th>
+                                Workday
+                            </th>
+                            <th>
+                                Job Number
+                            </th>
+                            <th>
+                                Clock Number
+                            </th>
+                            <th>
+                                Insert Date / Time
+                            </th>
+                            <th>
+                                Source
+                            </th>
+                        </tr>
+
+                        @foreach (var item in (List<Scan>)ViewBag.LatestScans)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.EmplNo) - @Html.DisplayFor(modelItem => item.EmplName)/ @Html.DisplayFor(modelItem => item.CardNo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Status)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DisplayScanTime)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DisplayScanDate)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.WorkDay)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.JobNo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ClockNo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.InsDateTime)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Source)
+                                </td>
+                            </tr>
+                        }
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

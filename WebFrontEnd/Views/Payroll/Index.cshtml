@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "Payroll";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Payroll Module</h2>
+
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-signature fa-3x"></i>
+                    @Html.ActionLink("Go", "SelectPayWeek", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Payroll Report</h5>
+                    <p class="card-text">Generate current and historical reports on employee payroll by week.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-file-signature fa-3x"></i>
+                    @Html.ActionLink("Go", "SelectDay", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Payroll Report by Day</h5>
+                    <p class="card-text">Generate current and historical reports on employee payroll by day.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

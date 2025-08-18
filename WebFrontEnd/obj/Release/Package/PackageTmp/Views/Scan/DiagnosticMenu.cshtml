@@ -1,0 +1,21 @@
+﻿@{
+    ViewBag.Title = "Diagnostic Menu";
+}
+<br />
+<div class="card border-danger border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Scan", null, new { @class = "btn btn-danger" })
+        <h2>Select a Pay Week:</h2>
+        @using (Html.BeginForm())
+        {
+            <div>
+                @Html.DropDownList("payWeek", new SelectList(ViewBag.PayWeeks, "PayWeekNo", "PayWeek"), new { @class = "form-control mb-3 mt-3" })
+            </div>
+            <br />
+            <input type="submit" value="Submit" class="btn btn-dark">
+        }
+        <div class="text-danger">
+            @ViewBag.Msg
+        </div>
+    </div>
+</div>

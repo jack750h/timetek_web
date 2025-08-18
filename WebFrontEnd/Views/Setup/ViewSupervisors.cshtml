@@ -1,0 +1,145 @@
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.Supervisor>
+
+@{
+    ViewBag.Title = "View Supervisors";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-address-card sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="d-flex justify-content-between mb-3">
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddSupervisor")">
+                    <i class="fa-solid fa-user-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Supervisor</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
+
+            <button id="filterDropdown_Button" class="btn btn-secondary">
+                <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
+            </button>
+        </div>
+
+        <div id="filterDropdown" class="card mb-4" style="display: none;">
+            <div class="d-flex flex-row row p-1 my-2 mx-2 mx-lg-3 justify-content-center">
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Employee #", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("EmplNoQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "emplNoQuery" } })
+                </div>
+                <div class="col-6 col-lg-3 me-0 me-lg-2 mb-3">
+                    @Html.Label("Full Name", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("FullNameQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "fullNameQuery" } })
+                </div>
+                <div class="col-6 d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                    <button id="clearFilters_Button" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom me-2"></i>Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Count() > 0)
+        {
+            <div style="width:100%; height:50vh; overflow:scroll;">
+                <table class="table">
+                    <thead>
+                        <tr class="sticky-top">
+                            <th>
+                                Emp. #
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FullName)
+                            </th>
+                            @if ((User as ClaimsPrincipal).IsAdmin())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span name="EmplNo">@Html.DisplayFor(modelItem => item.EmplNo)</span>
+                                </td>
+                                <td>
+                                    <span name="FullName">@Html.DisplayFor(modelItem => item.FullName)</span>
+                                </td>
+                                @if ((User as ClaimsPrincipal).IsAdmin())
+                                {
+                                    <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                        <a class="btn btn-danger" href="@Url.Action("DemoteSupervisor", new { id = item.EmplNo })" onclick="return confirm('Are you sure you want to demote this supervisor?')">
+                                            <i class="fa-solid fa-user-minus"></i> <span class="d-none d-md-inline-block ms-1">Demote</span>
+                                        </a>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-dark text-center">No supervisors found.</div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // #region Filtering
+        $(document).on("click", "#filterDropdown_Button", function (e) {
+            e.preventDefault();
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("input", ".search-text", function () {
+            const emplNoQuery = $("#emplNoQuery").val().toLowerCase().trim();
+            const fullNameQuery = $("#fullNameQuery").val().toLowerCase().trim();
+
+            $("tbody tr").each(function () {
+                const $row = $(this);
+                const emplNo = $row.find("span[name='EmplNo']").text().toLowerCase().trim();
+                const fullName = $row.find("span[name='FullName']").text().toLowerCase().trim();
+
+                let show = true;
+
+                if (emplNoQuery && !emplNo.includes(emplNoQuery)) {
+                    show = false;
+                }
+
+                if (fullNameQuery && !fullName.includes(fullNameQuery)) {
+                    show = false;
+                }
+
+                $row.toggle(show);
+            });
+        });
+
+        $(document).on("click", "#clearFilters_Button", function () {
+            $("#emplNoQuery").val("");
+            $("#fullNameQuery").val("");
+
+            $("tbody tr").show();
+        });
+        // #endregion
+    });
+</script>

@@ -1,0 +1,280 @@
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.Location>
+
+@{
+    ViewBag.Title = "View Locations";
+}
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-location-dot sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="d-flex justify-content-between mb-3">
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddLocation")">
+                    <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Location</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
+
+            <button id="filterDropdown_Button" class="btn btn-secondary">
+                <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
+            </button>
+        </div>
+
+        <div id="filterDropdown" class="card mb-4" style="display: none;">
+            <div class="d-flex flex-row row p-1 my-2 mx-2 mx-lg-3">
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Location #", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("LocationIDQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "locationIDQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Location Name", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("LocationNameQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "locationNameQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Description", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("DescriptionQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "descriptionQuery" } })
+                </div>
+                <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                    <button id="clearFilters_Button" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom me-2"></i>Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Count() > 0)
+        {
+            <div id="input-templates" style="display:none;">
+                @Html.TextBoxFor(model => Model.First().LocationName, new { @id = "template-LocationName", @class = "template-input" })
+                @Html.TextBoxFor(model => Model.First().Description, new { @id = "template-Description", @class = "template-input" })
+            </div>
+
+            <div style="width:100%; height:50vh; overflow:scroll;">
+                <table class="table">
+                    <thead>
+                        <tr class="sticky-top">
+                            <th>
+                                @Html.DisplayNameFor(model => model.LocationID)
+                            </th>
+                            <th class="editable-label">
+                                @Html.DisplayNameFor(model => model.LocationName)
+                            </th>
+                            <th class="editable-label">
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+                            @if ((User as ClaimsPrincipal).IsReadWrite())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr data-LocationID="@item.LocationID">
+                                <td>
+                                    <span name="LocationID">@Html.DisplayFor(modelItem => item.LocationID)</span>
+                                </td>
+                                <td>
+                                    <span name="LocationName" class="editable">@Html.DisplayFor(modelItem => item.LocationName)</span>
+                                </td>
+                                <td>
+                                    <span name="Description" class="editable">@Html.DisplayFor(modelItem => item.Description)</span>
+                                </td>
+                                @if ((User as ClaimsPrincipal).IsReadWrite())
+                                {
+                                    <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                        <a class="btn btn-warning" href="@Url.Action("EditLocation", new { id = item.LocationID })">
+                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                        </a>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-dark text-center">No locations found.</div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", "#filterDropdown_Button", function (e) {
+            e.preventDefault();
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("input", ".search-text", function () {
+            const locationIDQuery = $("#locationIDQuery").val().toLowerCase().trim();
+            const locationNameQuery = $("#locationNameQuery").val().toLowerCase().trim();
+            const descriptionQuery = $("#descriptionQuery").val().toLowerCase().trim();
+
+            $("tbody tr").each(function () {
+                const $row = $(this);
+                const locationID = $row.find("span[name='LocationID']").text().toLowerCase().trim();
+                const locationName = $row.find("span[name='LocationName']").text().toLowerCase().trim();
+                const description = $row.find("span[name='Description']").text().toLowerCase().trim();
+
+                let show = true;
+
+                if (locationIDQuery && !locationID.includes(locationIDQuery)) {
+                    show = false;
+                }
+
+                if (locationNameQuery && !locationName.includes(locationNameQuery)) {
+                    show = false;
+                }
+
+                if (descriptionQuery && !description.includes(descriptionQuery)) {
+                    show = false;
+                }
+
+                $row.toggle(show);
+            });
+        });
+
+        $(document).on("click", "#clearFilters_Button", function () {
+            $("#locationIDQuery").val("");
+            $("#locationNameQuery").val("");
+            $("#descriptionQuery").val("");
+
+            $("tbody tr").show();
+        });
+    });
+</script>
+
+@if ((User as ClaimsPrincipal).IsReadWrite())
+{
+    <script>
+        $(document).ready(function () {
+            $(".editable-label").append(`<i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>`);
+
+            $(document).on("click", ".editable", function () {
+                const name = $(this).attr("name");
+                const currentText = $(this).text().trim();
+
+                const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
+                $template.val(currentText).addClass("editable-input");
+
+                $(this).replaceWith($template);
+                $template.focus().select();
+            });
+
+            function isValidInput($input) {
+                const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
+                $('body').append($form);
+
+                $.validator.unobtrusive.parse($form);
+
+                const validator = $form.validate();
+                const isValid = $form.valid();
+                const errors = validator.errorList;
+
+                if (!isValid) {
+                    errors.forEach(error => {
+                        errorMessage(error.message);
+                    });
+                }
+
+                $form.remove();
+                return isValid;
+            }
+
+            $(document).on("blur", ".editable-input", function () {
+                setTimeout(() => {
+                    sendRowData($(this));
+                }, 0);
+            });
+
+            $(document).on("keydown", ".editable-input", function (e) {
+                if (e.key === "Enter") {
+                    $(this).blur();
+                }
+            });
+
+            $(document).on("change", ".enable-check", function () {
+                const $checkbox = $(this);
+                const $row = $checkbox.closest("tr");
+
+                sendRowData($checkbox);
+            });
+
+            function sendRowData($input) {
+                if (!isValidInput($input)) {
+                    $input.focus();
+                    return;
+                }
+
+                const $row = $input.closest("tr");
+                const locationID = $row.attr("data-LocationID");
+                const data = { LocationID: locationID };
+
+                const inputName = $input.attr("name");
+                const inputValue = $input.val();
+                data[inputName] = inputValue;
+
+                $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find(".hidden").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find("input[type='checkbox']").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).prop("checked");
+                    data[name] = value;
+                });
+
+                $.ajax({
+                    url: '@Url.Action("SaveLocation", "Setup")',
+                    method: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(data),
+                    success: function (response) {
+                        if (response.success) {
+                            if ($input.attr("type") != "checkbox") {
+                                const escapedText = $('<div>').text(inputValue).html();
+                                const isNumber = $input.attr("type") === "number";
+                                const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
+                                $input.replaceWith($span);
+                            }
+                        } else {
+                            errorMessage(response.message);
+                            $input.focus();
+                        }
+                    },
+                    error: function () {
+                        errorMessage("An error occurred while saving.");
+                        $input.focus();
+                    }
+                });
+            }
+        });
+    </script>
+}

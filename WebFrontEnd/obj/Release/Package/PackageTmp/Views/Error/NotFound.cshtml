@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Page Not Found";
+    ViewBag.HideNavbar = true;
+}
+
+<div class="card mx-auto">
+    <div class="card-body">
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-circle-exclamation sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <h5 class="text-center">We're sorry, it appears we weren't able to locate the page you're looking for. If this is wrong, please try again later or submit a support ticket at Advatek Support <a class="sitecolor" href="https://advateksupport.azurewebsites.net/" target="_blank">here</a>.</h5>
+        <p class="text-center">Please provide a detailed description of how you encountered this error so we can try to produce it on our end.</p>
+
+        <div class="text-center">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a href="@Url.Action("Index", "Home")" class="btn btn-secondary my-3">
+                    <i class="fa-solid fa-house me-1"></i> Return to Home
+                </a>
+            }
+            else
+            {
+                <a href="@Url.Action("Index", "Login")" class="btn btn-secondary my-3">
+                    <i class="fa-solid fa-key me-1"></i> Login
+                </a>
+            }
+        </div>
+
+    </div>
+</div>

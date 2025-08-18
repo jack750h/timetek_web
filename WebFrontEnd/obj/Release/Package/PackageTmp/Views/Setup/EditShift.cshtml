@@ -1,0 +1,244 @@
+﻿@model Model.Shift
+
+@{
+    ViewBag.Title = "Edit Shift";
+}
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("ViewShifts")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-user sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(model => model.ShiftNo)
+
+            <div class="text-danger text-center my-2">
+                @ViewBag.Msg
+            </div>
+
+            <div class="w-75 mx-auto">
+                <div class="col-9 col-md-6 mb-2 mx-auto">
+                    @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                </div>
+
+                @*a lil container*@
+                <ul class="nav nav-tabs mb-3" id="employeeTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active site-tab" id="personal-tab" data-bs-toggle="tab" data-bs-target="#start-end-shift"
+                                type="button" role="tab" aria-controls="start-end-shift" aria-selected="true">
+                            Start / End Shift
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="rates-tab" data-bs-toggle="tab" data-bs-target="#lunch-break"
+                                type="button" role="tab" aria-controls="lunch-break" aria-selected="false">
+                            Lunch Break
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="misc-tab" data-bs-toggle="tab" data-bs-target="#supper-break"
+                                type="button" role="tab" aria-controls="supper-break" aria-selected="false">
+                            Supper Break
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link site-tab" id="misc-tab" data-bs-toggle="tab" data-bs-target="#extras"
+                                type="button" role="tab" aria-controls="extras" aria-selected="false">
+                            Extras
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="shiftTabsContent">
+                    <div class="tab-pane fade show active" id="start-end-shift" role="tabpanel" aria-labelledby="start-end-shift">
+                        <h3 class="text-center mt-2">Start Shift</h3>
+
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OT_OUTSIDE_SHIFT_START, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OT_OUTSIDE_SHIFT_START, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.No_In_Before, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.No_In_Before, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_DayIn_To, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Rnd_DayIn_To, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_DayIn_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_DayIn_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+
+                            <hr class="my-2" />
+
+                            <h3 class="text-center mt-2">End Shift</h3>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OT_OUTSIDE_SHIFT_END, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OT_OUTSIDE_SHIFT_END, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.No_Out_After, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.No_Out_After, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_DayOut_To, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Rnd_DayOut_To, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_DayOut_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_DayOut_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="lunch-break" role="tabpanel" aria-labelledby="lunch-break">
+                        <h3 class="text-center mt-2">Start Lunch Break</h3>
+
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OT_INSIDE_LUNCH_START, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OT_INSIDE_LUNCH_START, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Lunch_Start, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Lunch_Start, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Out_To_Lunch, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Out_To_Lunch, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_LunchOut_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_LunchOut_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+
+                            <hr class="my-2" />
+
+                            <h3 class="text-center mt-2">End Lunch Break</h3>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OT_INSIDE_LUNCH_END, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OT_INSIDE_LUNCH_END, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Lunch_End, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Lunch_End, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.In_From_Lunch, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.In_From_Lunch, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_LunchIn_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_LunchIn_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="supper-break" role="tabpanel" aria-labelledby="supper-break">
+                        <h3 class="text-center mt-2">Start Supper Break</h3>
+
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Supper_Start, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Supper_Start, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Out_To_Supper, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Out_To_Supper, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_BreakOut_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_BreakOut_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+
+                            <hr class="my-2" />
+
+                            <h3 class="text-center mt-2">End Supper Break</h3>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Supper_End, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Supper_End, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.In_From_Supper, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.In_From_Supper, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Rnd_BreakIn_Rule, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.Rnd_BreakIn_Rule, new SelectList(ViewBag.RoundRules, "ID", "Name"), "-- Select a Rule --", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="extras" role="tabpanel" aria-labelledby="extras">
+                        <h3 class="text-center mt-2">Extras</h3>
+
+                        <div class="form-horizontal w-75 mx-auto flex-row row">
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.OT_After, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.OT_After, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.Lunch_After, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.Lunch_After, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.DAYOUT_AFTER, htmlAttributes: new { @class = "control-label" })
+                                @Html.EditorFor(model => model.DAYOUT_AFTER, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ENDDAY_OUT, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ENDDAY_OUT, new SelectList(ViewBag.YesNo), "-- Select Yes / No --", new { @class = "form-control" })
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-2">
+                                @Html.LabelFor(model => model.ENDWEEK_OUT, htmlAttributes: new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ENDWEEK_OUT, new SelectList(ViewBag.YesNo), "-- Select Yes / No --", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-row justify-content-center my-4">
+                    <a href="@Url.Action("ViewShifts")" class="btn btn-secondary mx-3">
+                        <i class="fa-solid fa-times me-2"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success mx-3">
+                        <i class="fa-solid fa-plus me-2"></i> Submit
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewBag.Title = "Labour";
+}
+<div class="card border-danger">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Labour Module</h2>
+
+        <div class="text-center" hidden="hidden" id="loadingGif">
+            <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+        </div>
+        <script type="text/javascript">
+            function showLoading() {
+                var ele = document.getElementById('loadingGif');
+                ele.hidden = false;
+            }
+        </script>
+
+        <div class="card-group">
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-people-carry fa-3x"></i>
+                    @Html.ActionLink("Go", "LabourReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;", @onclick = "showLoading()" })
+                    <h5 class="card-title">Labour Report</h5>
+                    <p class="card-text">Generate current and historical reports on employee's labour.</p>
+                </div>
+            </div>
+            <div class="card border-danger text-center">
+                <div class="card-body">
+                    <i class="fas fa-people-carry fa-3x"></i>
+                    @Html.ActionLink("Go", "SelectDay", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;", @onclick = "showLoading()" })
+                    <h5 class="card-title">Labour Report By Day</h5>
+                    <p class="card-text">Generate current and historical reports on employee's labour by day.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

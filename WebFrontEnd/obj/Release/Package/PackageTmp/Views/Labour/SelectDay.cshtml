@@ -1,0 +1,26 @@
+﻿
+@{
+    ViewBag.Title = "Select Day";
+}
+
+@using (Html.BeginForm())
+{
+    <div class="card border-danger">
+        <div class="card-body">
+            @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+            <h2>Search By Date</h2>
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <div class="input-group mb-3 mt-3">
+                            <span class="input-group-text" id="basic-addon1">Date:</span>
+                            @Html.TextBox("date", null, new { @type = "date", @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-danger">@ViewBag.Msg</p>
+            <input type="submit" value="Search by Date" class="btn btn-success">
+        </div>
+    </div>
+}

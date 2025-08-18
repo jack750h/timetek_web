@@ -1,0 +1,12 @@
+C:\Projects\Kildaire\KildareTimeWin\Types\bin\Release\Types.dll
+C:\Projects\Kildaire\KildareTimeWin\Types\bin\Release\Types.pdb
+C:\Projects\Kildaire\KildareTimeWin\Types\obj\Release\Types.csproj.AssemblyReference.cache
+C:\Projects\Kildaire\KildareTimeWin\Types\obj\Release\Types.csproj.CoreCompileInputs.cache
+C:\Projects\Kildaire\KildareTimeWin\Types\obj\Release\Types.dll
+C:\Projects\Kildaire\KildareTimeWin\Types\obj\Release\Types.pdb
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\bin\Release\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\bin\Release\Types.pdb
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\obj\Release\Types.csproj.AssemblyReference.cache
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\obj\Release\Types.csproj.CoreCompileInputs.cache
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\obj\Release\Types.dll
+C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Types\obj\Release\Types.pdb

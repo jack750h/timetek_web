@@ -1,0 +1,304 @@
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.PayRate>
+
+@{
+    ViewBag.Title = "View Pay Rates";
+}
+
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-money-check-dollar sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="d-flex justify-content-between mb-3">
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddPayRate")">
+                    <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Pay Rate</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
+
+            <button id="filterDropdown_Button" class="btn btn-secondary">
+                <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
+            </button>
+        </div>
+
+        <div id="filterDropdown" class="card mb-4" style="display: none;">
+            <div class="d-flex flex-row row p-1 my-2 mx-2 mx-lg-3">
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3">
+                    @Html.Label("Pay Code", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("PayCodeQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "payCodeQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3">
+                    @Html.Label("Minimum Wage", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("MinimumWageQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "minimumWageQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3">
+                    @Html.Label("Maximum Wage", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("MaximumWageQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "maximumWageQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3">
+                    @Html.Label("Enabled?", htmlAttributes: new { @class = "control-label search-text" })
+                    @Html.DropDownList("EnabledQuery",
+                    new List<SelectListItem>
+                        {
+                        new SelectListItem { Text = "Yes", Value = "Y" },
+                        new SelectListItem { Text = "No", Value = "N" }
+                        }, "All", new { @class = "form-control search-text", @id = "enabledQuery" })
+                </div>
+                <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                    <button id="clearFilters_Button" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom me-2"></i>Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Count() > 0)
+        {
+            <div id="input-templates" style="display:none;">
+                @Html.TextBoxFor(model => Model.First().PayCode, new { @id = "template-PayCode", @class = "template-input" })
+                @Html.TextBoxFor(model => Model.First().Wage, new { @id = "template-Wage", @class = "template-input" })
+            </div>
+
+            <div style="width:100%; height:50vh; overflow:scroll;">
+                <table class="table">
+                    <thead>
+                        <tr class="sticky-top">
+                            <th>
+                                @Html.DisplayNameFor(model => model.PayCode) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Wage) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Enabled) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            </th>
+                            @if ((User as ClaimsPrincipal).IsReadWrite())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr data-payCode="@item.PayCode">
+                                <td>
+                                    <span id="oldPayCode" name="OldPayCode" class="hidden d-none">@item.PayCode</span>
+                                    <span name="PayCode" class="editable">@Html.DisplayFor(modelItem => item.PayCode)</span>
+                                </td>
+                                <td>
+                                    <span name="Wage" class="editable">@Html.DisplayFor(modelItem => item.Wage)</span>
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch">
+                                        <input name="Enabled" class="form-check-input enable-check" type="checkbox" role="switch" @(item.Enabled ? "checked" : "") @(!(User as ClaimsPrincipal).IsReadWrite() ? "disabled" : "")>
+                                    </div>
+                                </td>
+                                @if ((User as ClaimsPrincipal).IsReadWrite())
+                                {
+                                    <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                        <a class="btn btn-warning" href="@Url.Action("EditPayRate", new { id = item.PayCode.Trim() })">
+                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                        </a>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-dark text-center">No pay rates found.</div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // #region Filtering
+        $(document).on("click", "#filterDropdown_Button", function (e) {
+            e.preventDefault();
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("input", ".search-text", function () {
+            const payCodeQuery = $("#payCodeQuery").val().toLowerCase().trim();
+            const minWageQuery = parseFloat($("#minimumWageQuery").val().toLowerCase().trim());
+            const maxWageQuery = parseFloat($("#maximumWageQuery").val().toLowerCase().trim());
+            const enabledQuery = $("#enabledQuery").val();
+
+            console.log(enabledQuery);
+
+            $("tbody tr").each(function () {
+                const $row = $(this);
+                const payCode = $row.find("span[name='PayCode']").text().toLowerCase().trim();
+                const wage = parseFloat($row.find("span[name='Wage']").text().toLowerCase().trim());
+                const isEnabled = $row.find("input[name='Enabled']").prop("checked");
+
+                let show = true;
+
+                if (payCodeQuery && !payCode.includes(payCodeQuery)) {
+                    show = false;
+                }
+
+                if (!isNaN(minWageQuery) && wage < minWageQuery) {
+                    show = false;
+                }
+
+                if (!isNaN(maxWageQuery) && wage > maxWageQuery) {
+                    show = false;
+                }
+
+                if (!!enabledQuery) {
+                    const enabledBool = enabledQuery === "Y";
+                    if (isEnabled !== enabledBool) {
+                        show = false;
+                    }
+                }
+
+                $row.toggle(show);
+            });
+        });
+
+        $(document).on("click", "#clearFilters_Button", function () {
+            $("#payCodeQuery").val("");
+            $("#minWageQuery").val("");
+            $("#maxWageQuery").val("");
+            $("#enabledQuery").val("");
+
+            $("tbody tr").show();
+        });
+        // #endregion
+
+        // #region Live Editing
+        $(document).on("click", ".editable", function () {
+            const name = $(this).attr("name");
+            const currentText = $(this).text().trim();
+
+            const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
+            $template.val(currentText).addClass("editable-input");
+
+            $(this).replaceWith($template);
+            $template.focus().select();
+        });
+
+        function isValidInput($input) {
+            const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
+            $('body').append($form);
+
+            $.validator.unobtrusive.parse($form);
+
+            const validator = $form.validate();
+            const isValid = $form.valid();
+            const errors = validator.errorList;
+
+            if (!isValid) {
+                errors.forEach(error => {
+                    errorMessage(error.message);
+                });
+            }
+
+            $form.remove();
+            return isValid;
+        }
+
+        $(document).on("blur", ".editable-input", function () {
+            setTimeout(() => {
+                sendRowData($(this));
+            }, 0);
+        });
+
+        $(document).on("keydown", ".editable-input", function (e) {
+            if (e.key === "Enter") {
+                $(this).blur();
+            }
+        });
+
+        $(document).on("change", ".enable-check", function () {
+            const $checkbox = $(this);
+            const $row = $checkbox.closest("tr");
+
+            sendRowData($checkbox);
+        });
+
+        function sendRowData($input) {
+            if (!isValidInput($input)) {
+                $input.focus();
+                return;
+            }
+
+            const $row = $input.closest("tr");
+
+            const data = { };
+
+            const inputName = $input.attr("name");
+            const inputValue = $input.val();
+            data[inputName] = inputValue;
+
+            $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).text().trim();
+                data[name] = value;
+            });
+
+            $row.find(".hidden").each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).text().trim();
+                data[name] = value;
+            });
+
+            $row.find("input[type='checkbox']").each(function () {
+                const name = $(this).attr("name");
+                const value = $(this).prop("checked");
+                data[name] = value;
+            });
+
+            console.log(data["PayCode"]);
+            console.log(data["OldPayCode"])
+
+            $.ajax({
+                url: '@Url.Action("SavePayRate", "Setup")',
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function (response) {
+                    if (response.success) {
+                        $("#oldPayCode").text(data["PayCode"]);
+
+                        if ($input.attr("type") != "checkbox") {
+                            const escapedText = $('<div>').text(inputValue).html();
+                            const isNumber = $input.attr("type") === "number";
+                            const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
+                            $input.replaceWith($span);
+                        }
+                    } else {
+                        errorMessage(response.message);
+                        $input.focus();
+                    }
+                },
+                error: function () {
+                    errorMessage("An error occurred while saving.");
+                    $input.focus();
+                }
+            });
+        }
+        // #endregion
+    });
+</script>

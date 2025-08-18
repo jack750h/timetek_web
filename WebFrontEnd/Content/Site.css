@@ -1,0 +1,61 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Libre+Barcode+39&display=swap');
+
+:root {
+    /*    --sitecolor: #AF0005;*/
+    --sitecolor: #db4549;
+/*    --sitecolor-dark: #7a0003;*/
+    --sitecolor-dark: #b23438;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #121212;
+    --bs-body-color: #ffffff;
+}
+
+[data-bs-theme="light"] {
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #212529;
+}
+
+body {
+    font-family: "Karla", sans-serif !important;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.sitecolor {
+    color: var(--sitecolor);
+}
+
+a.sitecolor {
+    transition: color ease-in-out 0.15s;
+}
+
+a.sitecolor:hover {
+    color: var(--sitecolor-dark);
+}
+
+button.site-tab {
+    color: var(--sitecolor);
+    font-weight: bold;
+}
+
+button.site-tab:hover {
+    color: var(--sitecolor-dark);
+    font-weight: bold;
+}
+
+button.site-tab.active {
+    color: black;
+    font-weight: bolder;
+}
+
+.clickable {
+    cursor: pointer;
+}

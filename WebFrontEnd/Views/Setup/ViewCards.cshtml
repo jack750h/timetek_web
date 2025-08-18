@@ -1,0 +1,281 @@
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.Card>
+
+@{
+    ViewBag.Title = "View Cards";
+}
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Home")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-address-card sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        <div class="d-flex justify-content-between mb-3">
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddCard")">
+                    <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Card</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
+
+            <button id="filterDropdown_Button" class="btn btn-secondary">
+                <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
+            </button>
+        </div>
+
+        <div id="filterDropdown" class="card mb-4" style="display: none;">
+            <div class="d-flex flex-row row p-1 my-2 mx-2 mx-lg-3">
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Card #", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("CardNumberQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "cardNumberQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Employee", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("EmployeeNameQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "employeeNameQuery" } })
+                </div>
+                <div class="col-6 col-lg me-0 me-lg-2 mb-3 mb-lg-0">
+                    @Html.Label("Facility", htmlAttributes: new { @class = "control-label" })
+                    @Html.Editor("FacilityQuery", new { htmlAttributes = new { @class = "form-control search-text", @id = "facilityQuery" } })
+                </div>
+                <div class="col-6 col-lg d-flex justify-content-center align-items-center m-0 p-0 h-50 m-auto">
+                    <button id="clearFilters_Button" type="button" class="btn btn-secondary">
+                        <i class="fas fa-broom me-2"></i>Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Count() > 0)
+        {
+            <div id="input-templates" style="display:none;">
+                @Html.TextBoxFor(model => Model.First().CardNumber, new { @id = "template-CardNumber", @class = "template-input" })
+                @Html.TextBoxFor(model => Model.First().Facility, new { @id = "template-Facility", @class = "template-input" })
+            </div>
+
+            <div style="width:100%; height:50vh; overflow:scroll;">
+                <table class="table">
+                    <thead>
+                        <tr class="sticky-top">
+                            <th class="editable-label">
+                                @Html.DisplayNameFor(model => model.CardNumber)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.EmployeeName)
+                            </th>
+                            <th class="editable-label">
+                                @Html.DisplayNameFor(model => model.CardNumber)
+                            </th>
+                            @if ((User as ClaimsPrincipal).IsReadWrite())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr id="row-list" data-cardnumber="@item.CardNumber">
+                                <td>
+                                    <span name="CardNumber" class="editable" data-number="true">@Html.DisplayFor(modelItem => item.CardNumber)</span>
+                                </td>
+                                <td>
+                                    <span name="EmployeeID" class="d-none hidden">@Html.DisplayFor(modelItem => item.EmployeeID)</span>
+                                    <span name="EmployeeName">@Html.DisplayFor(modelItem => item.EmployeeName)</span>
+                                </td>
+                                <td>
+                                    <span name="Facility" class="editable" data-number="true">@Html.DisplayFor(modelItem => item.Facility)</span>
+                                </td>
+                                @if ((User as ClaimsPrincipal).IsReadWrite())
+                                {
+                                    <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                        <a class="btn btn-danger" href="@Url.Action("DeleteCard", new { cardNo = item.CardNumber, emplNo = item.EmployeeID })" onclick="return confirm('Are you sure you want to delete this card?')">
+                                            <i class="fa-solid fa-trash"></i> <span class="d-none d-md-inline-block ms-1">Delete</span>
+                                        </a>
+                                    </td>
+                                }
+                             </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-dark text-center">No cards found.</div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("click", "#filterDropdown_Button", function (e) {
+            e.preventDefault();
+            $("#filterDropdown").slideToggle("fast");
+        });
+
+        $(document).on("input", ".search-text", function () {
+            const cardNumberQuery = $("#cardNumberQuery").val().toLowerCase().trim();
+            const employeeNameQuery = $("#employeeNameQuery").val().toLowerCase().trim();
+            const facilityQuery = $("#facilityQuery").val().toLowerCase().trim();
+
+            $("tbody tr").each(function () {
+                const $row = $(this);
+                const cardNumber = $row.find("span[name='CardNumber']").text().toLowerCase().trim();
+                const employeeName = $row.find("span[name='EmployeeName']").text().toLowerCase().trim();
+                const facility = $row.find("span[name='Facility']").text().toLowerCase().trim();
+
+                let show = true;
+
+                if (cardNumberQuery && !cardNumber.includes(cardNumberQuery)) {
+                    show = false;
+                }
+
+                if (employeeNameQuery && !employeeName.includes(employeeNameQuery)) {
+                    show = false;
+                }
+
+                if (facilityQuery && !facility.includes(facilityQuery)) {
+                    show = false;
+                }
+
+                $row.toggle(show);
+            });
+        });
+
+        $(document).on("click", "#clearFilters_Button", function () {
+            $("#cardNumberQuery").val("");
+            $("#employeeNameQuery").val("");
+            $("#facilityQuery").val("");
+
+            $("tbody tr").show();
+        });
+    });
+</script>
+
+@if ((User as ClaimsPrincipal).IsReadWrite())
+{
+    <script>
+        $(document).ready(function () {
+            $(".editable-label").append(`<i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>`);
+
+            $(document).on("click", ".editable", function () {
+                const name = $(this).attr("name");
+                const currentText = $(this).text().trim();
+
+                const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
+                $template.val(currentText).addClass("editable-input");
+
+                $(this).replaceWith($template);
+                $template.focus().select();
+            });
+
+            function isValidInput($input) {
+                const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
+                $('body').append($form);
+
+                $.validator.unobtrusive.parse($form);
+
+                const validator = $form.validate();
+                const isValid = $form.valid();
+                const errors = validator.errorList;
+
+                if (!isValid) {
+                    errors.forEach(error => {
+                        errorMessage(error.message);
+                    });
+                }
+
+                $form.remove();
+                return isValid;
+            }
+
+            $(document).on("blur", ".editable-input", function () {
+                setTimeout(() => {
+                    sendRowData($(this));
+                }, 0);
+            });
+
+            $(document).on("keydown", ".editable-input", function (e) {
+                if (e.key === "Enter") {
+                    $(this).blur();
+                }
+            });
+
+            $(document).on("change", ".enable-check", function () {
+                const $checkbox = $(this);
+                const $row = $checkbox.closest("tr");
+
+                sendRowData($checkbox);
+            });
+
+            function sendRowData($input) {
+                if (!isValidInput($input)) {
+                    $input.focus();
+                    return;
+                }
+
+                const $row = $input.closest("tr");
+                const cardNumber = $row.attr("data-CardNumber");
+                const data = { CardNumber: cardNumber };
+
+                const inputName = $input.attr("name");
+                const inputValue = $input.val();
+                data[inputName] = inputValue;
+
+                $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find(".hidden").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find("input[type='checkbox']").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).prop("checked");
+                    data[name] = value;
+                });
+
+                $.ajax({
+                    url: '@Url.Action("SaveCard", "Setup")',
+                    method: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(data),
+                    success: function (response) {
+                        if (response.success) {
+                            if ($input.attr("type") != "checkbox") {
+                                const escapedText = $('<div>').text(inputValue).html();
+                                const isNumber = $input.attr("type") === "number";
+                                const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
+                                $input.replaceWith($span);
+                            }
+                        } else {
+                            errorMessage(response.message);
+                            $input.focus();
+                        }
+                    },
+                    error: function () {
+                        errorMessage("An error occurred while saving.");
+                        $input.focus();
+                    }
+                });
+            }
+        });
+    </script>
+}

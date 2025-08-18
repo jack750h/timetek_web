@@ -1,0 +1,52 @@
+﻿@model Model.Location
+
+@{
+    ViewBag.Title = "Edit Location";
+}
+<div class="card">
+    <div class="card-body">
+        <a class="btn btn-secondary" href="@Url.Action("ViewLocations")">
+            <i class="fa-solid fa-arrow-left"></i> <span class="d-none d-md-inline-block ms-1">Go Back</span>
+        </a>
+
+        <h2 class="text-center fw-bold">
+            <i class="fa-solid fa-user sitecolor me-1"></i> @ViewBag.Title
+        </h2>
+
+        <hr class="mb-3" />
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.HiddenFor(model => model.LocationID)
+
+            <div class="text-danger text-center my-2">
+                @ViewBag.Msg
+            </div>
+
+            <div class="form-horizontal w-75 mx-auto flex-row row">
+                <div class="col-12 col-md-6 mb-2">
+                    @Html.LabelFor(model => model.LocationName, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.LocationName, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.LocationName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-12 col-md-6 mb-2">
+                    @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex flex-row justify-content-center my-4">
+                    <a href="@Url.Action("ViewLocations")" class="btn btn-secondary mx-3">
+                        <i class="fa-solid fa-times me-2"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success mx-3">
+                        <i class="fa-solid fa-plus me-2"></i> Submit
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
