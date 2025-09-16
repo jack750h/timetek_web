@@ -103,7 +103,7 @@ namespace Repository
                 new ParmStruct("@DepartmentNo", SqlDbType.Int, 0, departmentNo, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetDepartment", parms);
+            DataTable dt = db.GetData("TT_spGetDepartment", parms);
 
             if (dt.Rows.Count == 0)
                 return null;
@@ -165,7 +165,7 @@ namespace Repository
                 new ParmStruct("@PayCode", SqlDbType.VarChar, 10, payCode, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetPayRate", parms);
+            DataTable dt = db.GetData("TT_spGetPayRate", parms);
 
             if (dt.Rows.Count == 0)
                 return null;
@@ -246,6 +246,8 @@ namespace Repository
                 new ParmStruct("@EmployeeID", SqlDbType.Int, 0, info.EmployeeID, ParameterDirection.Input),
                 new ParmStruct("@FirstName", SqlDbType.VarChar, 20, info.FirstName, ParameterDirection.Input),
                 new ParmStruct("@LastName", SqlDbType.VarChar, 20, info.LastName, ParameterDirection.Input),
+                new ParmStruct("@Facility", SqlDbType.Int, 0, info.Facility, ParameterDirection.Input),
+                new ParmStruct("@CardNo", SqlDbType.Int, 0, info.CardNumber, ParameterDirection.Input),
                 new ParmStruct("@EmailAddress", SqlDbType.VarChar, 100, info.EmailAddress, ParameterDirection.Input),
                 new ParmStruct("@PhoneNumber", SqlDbType.VarChar, 20, info.PhoneNumber, ParameterDirection.Input),
                 new ParmStruct("@PayrollNumber", SqlDbType.VarChar, 10, info.PayrollNumber, ParameterDirection.Input),
@@ -414,7 +416,7 @@ namespace Repository
         {
             List<Location> info = new List<Location>();
 
-            DataTable dt = db.GetData("spGetLocations");
+            DataTable dt = db.GetData("TT_spGetLocations");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -438,7 +440,7 @@ namespace Repository
                 new ParmStruct("@LocationID", SqlDbType.Int, 0, locationID, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetLocation", parms);
+            DataTable dt = db.GetData("TT_spGetLocation", parms);
 
             return new Location
             {
@@ -456,7 +458,7 @@ namespace Repository
                 new ParmStruct("@Description", SqlDbType.VarChar, 100, info.Description, ParameterDirection.Input)
             };
 
-            return db.SendData("spAddLocation", parms) > 0;
+            return db.SendData("TT_spAddLocation", parms) > 0;
         }
 
         public bool EditLocation(Location info)
@@ -468,7 +470,7 @@ namespace Repository
                 new ParmStruct("@Description", SqlDbType.VarChar, 100, info.Description, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditLocation", parms) > 0;
+            return db.SendData("TT_spEditLocation", parms) > 0;
         }
         #endregion
 
@@ -477,7 +479,7 @@ namespace Repository
         {
             List<Shift> info = new List<Shift>();
 
-            DataTable dt = db.GetData("spGetShifts");
+            DataTable dt = db.GetData("TT_spGetShifts");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -498,7 +500,7 @@ namespace Repository
                 new ParmStruct("@ShiftNo", SqlDbType.Int, 0, shiftID, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetShift", parms);
+            DataTable dt = db.GetData("TT_spGetShift", parms);
 
             if (dt.Rows.Count == 0)
                 return null;
@@ -618,7 +620,7 @@ namespace Repository
                 new ParmStruct("@Premium", SqlDbType.VarChar, 10, info.Premium, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditShift", parms) > 0;
+            return db.SendData("TT_spEditShift", parms) > 0;
         }
         #endregion
 
@@ -650,7 +652,7 @@ namespace Repository
                 new ParmStruct("@EmplNo", SqlDbType.Int, 0, id, ParameterDirection.Input)
             };
 
-            return db.SendData("spCreateSupervisor", parms) > 0;
+            return db.SendData("TT_spCreateSupervisor", parms) > 0;
         }
 
         public bool DemoteSupervisor(int id)
@@ -660,7 +662,7 @@ namespace Repository
                 new ParmStruct("@EmplNo", SqlDbType.Int, 0, id, ParameterDirection.Input)
             };
 
-            return db.SendData("spDemoteSupervisor", parms) > 0;
+            return db.SendData("TT_spDemoteSupervisor", parms) > 0;
         }
         #endregion
 

@@ -29,7 +29,7 @@ namespace Repository
                 new ParmStruct("@PayWeek", SqlDbType.Int, 0, payWeek, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spProcessDiagnostics", parms);
+            DataTable dt = db.GetData("TT_spProcessDiagnostics", parms);
 
             foreach(DataRow row in dt.Rows)
             {
@@ -58,7 +58,7 @@ namespace Repository
                 new ParmStruct("@Date", SqlDbType.Int, 0, date, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetRawScans", parms);
+            DataTable dt = db.GetData("TT_spGetRawScans", parms);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -84,7 +84,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.VarChar, 3, status, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetRawScan", parms);
+            DataTable dt = db.GetData("TT_spGetRawScan", parms);
 
             return PopulateScanObj(dt.Rows[0]);
         }
@@ -108,7 +108,7 @@ namespace Repository
                 new ParmStruct("@WorkDay", SqlDbType.Int, 0, scan.WorkDay, ParameterDirection.Input)
             };
 
-            return db.SendData("spAddRawScan", parms) > 0;
+            return db.SendData("TT_spAddRawScan", parms) > 0;
         }
 
         public bool EditRawScan(Scan oldScan, Scan newScan)
@@ -143,7 +143,7 @@ namespace Repository
                 new ParmStruct("@NewWorkDay", SqlDbType.Int, 0, newScan.WorkDay, ParameterDirection.Input),
             };
 
-            return db.SendData("spEditRawScan", parms) > 0;
+            return db.SendData("TT_spEditRawScan", parms) > 0;
         }
 
         public int GetWorkDay(int startDate, int emplNo)
@@ -154,7 +154,7 @@ namespace Repository
                 new ParmStruct("@EmplNo", SqlDbType.Int, 0, emplNo, ParameterDirection.Input)
             };
 
-            return (int)db.GetValue("spGetWorkDay", parms);
+            return (int)db.GetValue("TT_spGetWorkDay", parms);
         }
 
         public bool ValidateEmplNo(int emplNo)
@@ -164,7 +164,7 @@ namespace Repository
                 new ParmStruct("@EmplNo", SqlDbType.Int, 0, emplNo, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spValidateEmplNo", parms);
+            DataTable dt = db.GetData("TT_spValidateEmplNo", parms);
 
             return dt.Rows.Count > 0;
         }
@@ -176,7 +176,7 @@ namespace Repository
                 new ParmStruct("@FuncNo", SqlDbType.Int, 0, funcNo, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spValidateFuncNo", parms);
+            DataTable dt = db.GetData("TT_spValidateFuncNo", parms);
 
             return dt.Rows.Count > 0;
         }
@@ -185,7 +185,7 @@ namespace Repository
         {
             List<ScanQueue> info = new List<ScanQueue>();
 
-            DataTable dt = db.GetData("spGetScanQueue");
+            DataTable dt = db.GetData("TT_spGetScanQueue");
 
             foreach(DataRow row in dt.Rows)
             {
@@ -228,7 +228,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.VarChar, 3, status, ParameterDirection.Input)
             };
 
-            return db.SendData("spDeleteRawScan", parms) > 0;
+            return db.SendData("TT_spDeleteRawScan", parms) > 0;
         }
 
         public bool FlipRawScanStatus(int emplNo, int workDay, int clockNo, int funcNo, int cardNo, int payWeekNo, int scaniTime, string oldStatus, string newStatus, int scanDate)
@@ -247,7 +247,7 @@ namespace Repository
                 new ParmStruct("@OldStatus", SqlDbType.VarChar, 3, oldStatus, ParameterDirection.Input)
             };
 
-            return db.SendData("spFlipRawScanStatus", parms) > 0;
+            return db.SendData("TT_spFlipRawScanStatus", parms) > 0;
         }
 
         public int GetIScanTime(int scanDate, int emplNo)
@@ -258,7 +258,7 @@ namespace Repository
                 new ParmStruct("@ScanDate", SqlDbType.Int, 0, scanDate, ParameterDirection.Input)
             };
 
-            return (int)db.GetValue("spGetScaniTime", parms);
+            return (int)db.GetValue("TT_spGetScaniTime", parms);
         }
 
         public void RollBackEmpl(int emplNo, int payWeekNo, int scanDate, int scanTime)
@@ -271,7 +271,7 @@ namespace Repository
                 new ParmStruct("@ScanTime", SqlDbType.Int, 0, scanTime, ParameterDirection.Input)
             };
 
-            db.SendData("spInsertRollBack", parms);
+            db.SendData("TT_spInsertRollBack", parms);
         }
         #endregion
 
@@ -302,7 +302,7 @@ namespace Repository
 
         public int GetPayWeekNoFromLatestScan()
         {
-            return (int)db.GetValue("spGetPayWeekNoFromLatestScan");
+            return (int)db.GetValue("TT_spGetPayWeekNoFromLatestScan");
         }
 
         public List<Scan> GetLatestScans(int payWeekNo)
@@ -314,7 +314,7 @@ namespace Repository
                 new ParmStruct("@PayWeekNo", SqlDbType.Int, 0, payWeekNo, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetLatestScans", parms);
+            DataTable dt = db.GetData("TT_spGetLatestScans", parms);
 
             foreach(DataRow row in dt.Rows)
             {
@@ -333,7 +333,7 @@ namespace Repository
                 new ParmStruct("@Date", SqlDbType.Int, 0, date, ParameterDirection.Input)
             };
 
-            return (int)db.GetValue("spGetLatestPayWeek", parms);
+            return (int)db.GetValue("TT_spGetLatestPayWeek", parms);
         }
 
         public void GroupAddRawScans(List<int> emps, Scan scan)
@@ -357,7 +357,7 @@ namespace Repository
                     new ParmStruct("@WorkDay", SqlDbType.Int, 0, scan.WorkDay, ParameterDirection.Input)
                 };
 
-                db.SendData("spAddRawScan", parms);
+                db.SendData("TT_spAddRawScan", parms);
             }
         }
 
@@ -491,7 +491,7 @@ namespace Repository
                     new ParmStruct("@ScanTime", SqlDbType.Int, 0, scanTime, ParameterDirection.Input)
                 };
 
-                db.SendData("spInsertRollBack", parms);
+                db.SendData("TT_spInsertRollBack", parms);
             }
         }
 
@@ -505,7 +505,7 @@ namespace Repository
                 new ParmStruct("@ScanDate", SqlDbType.Int, 0, scanDate, ParameterDirection.Input)
             };
 
-            return db.SendData("spDeleteSingleScanException", parms) > 0;
+            return db.SendData("TT_spDeleteSingleScanException", parms) > 0;
         }
 
         public bool DeleteAllScanExceptions()
@@ -515,14 +515,14 @@ namespace Repository
 
         public void RollBackExceptions()
         {
-            db.SendData("sp_RollBackExceptions");
+            db.SendData("TT_sp_RollBackExceptions");
         }
 
         public List<ScanException> GetScanExceptions()
         {
             List<ScanException> scanExceptions = new List<ScanException>();
 
-            DataTable dt = db.GetData("spGetScanExceptions");
+            DataTable dt = db.GetData("TT_spGetScanExceptions");
 
             foreach(DataRow row in dt.Rows)
             {

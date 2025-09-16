@@ -54,12 +54,14 @@ namespace WebFrontEnd.Controllers
         #region Job
         public ActionResult ViewJobs()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetJobs());
         }
 
         [HttpPost]
         public JsonResult SaveJob(Job model)
         {
+            ViewBag.ActiveSection = "Setup";
             if (service.EditJob(model))
             {
                 return Json(new { success = true, message = "Job saved successfully." });
@@ -70,6 +72,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditJob(int? id)
         {
+            ViewBag.ActiveSection = "Setup";
             if (id == null)
                 return RedirectToAction("ViewJobs");
 
@@ -87,6 +90,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditJob(Job info)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Departments = service.GetDepartments();
             ViewBag.Locations = lookups.GetLocations();
 
@@ -106,6 +110,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddJob()
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Departments = service.GetDepartments();
             ViewBag.Locations = lookups.GetLocations();
 
@@ -118,6 +123,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddJob(Job info)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Departments = service.GetDepartments();
             ViewBag.Locations = lookups.GetLocations();
 
@@ -139,12 +145,14 @@ namespace WebFrontEnd.Controllers
         #region Department
         public ActionResult ViewDepartments()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetDepartments());
         }
 
         [HttpPost]
         public JsonResult SaveDepartment(Department model)
         {
+            ViewBag.ActiveSection = "Setup";
             if (service.EditDepartment(model))
             {
                 return Json(new { success = true, message = "Department saved successfully." });
@@ -155,6 +163,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditDepartment(int? id)
         {
+            ViewBag.ActiveSection = "Setup";
             if (id == null)
                 return RedirectToAction("ViewDepartments");
 
@@ -169,6 +178,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditDepartment(Department info)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 if (!service.EditDepartment(info))
@@ -185,6 +195,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddDepartment()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(new Department
             {
                 Enabled = true
@@ -194,6 +205,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddDepartment(Department info)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 var newDepartmentID = service.AddDepartment(info);
@@ -214,11 +226,13 @@ namespace WebFrontEnd.Controllers
         #region Pay Rate
         public ActionResult ViewPayRates()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetPayRates());
         }
 
         public ActionResult EditPayRate(string id)
         {
+            ViewBag.ActiveSection = "Setup";
             if (id == null)
                 return RedirectToAction("ViewPayRates");
 
@@ -235,6 +249,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditPayRate(PayRate info, string oldPayCode)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.OldPayCode = oldPayCode;
 
             if (ModelState.IsValid)
@@ -255,6 +270,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddPayRate()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(new PayRate
             {
                 Enabled = true
@@ -264,6 +280,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddPayRate(PayRate info)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 CommandStatus status = service.AddPayRate(info);
@@ -283,6 +300,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public JsonResult SavePayRate(PayRate rate, string OldPayCode)
         {
+            ViewBag.ActiveSection = "Setup";
             CommandStatus status = service.EditPayRate(rate, OldPayCode);
 
             if (status == CommandStatus.Success)
@@ -297,11 +315,13 @@ namespace WebFrontEnd.Controllers
         #region Employee
         public ActionResult ViewEmployees()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetEmployees());
         }
 
         public ActionResult EditEmployee(int? id)
         {
+            ViewBag.ActiveSection = "Setup";
             if (id == null)
                 return RedirectToAction("ViewEmployees");
 
@@ -325,6 +345,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditEmployee(Employee info)
         {
+            ViewBag.ActiveSection = "Setup";
             var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
             string extension = null;
 
@@ -398,6 +419,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddEmployee()
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Departments = service.GetDepartments();
             ViewBag.Locations = lookups.GetLocations();
             ViewBag.PayRates = service.GetPayRates();
@@ -417,6 +439,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddEmployee(Employee info)
         {
+            ViewBag.ActiveSection = "Setup";
             var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
             string extension = null;
 
@@ -484,6 +507,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EmployeeCardRegistration(int? employeeID)
         {
+            ViewBag.ActiveSection = "Setup";
             if (employeeID == null)
                 return RedirectToAction("ViewEmployees");
 
@@ -503,6 +527,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EmployeeCardRegistration(Card card)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 CommandStatus status = service.AddCard(card);
@@ -529,6 +554,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public JsonResult ToggleEmployee(Employee emp)
         {
+            ViewBag.ActiveSection = "Setup";
             if (service.ToggleEmployee(emp))
             {
                 return Json(new { success = true, message = $"Employee was {(emp.Enabled ? "enabled" : "disabled")} successfully." });
@@ -542,11 +568,13 @@ namespace WebFrontEnd.Controllers
         #region Cards
         public ActionResult ViewCards()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetCards());
         }
 
         public ActionResult AddCard()
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
 
             return View(new Card());
@@ -555,6 +583,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddCard(Card info)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Employees = service.GetEmployees().Where(e => e.Enabled && e.CardNumber == null);
 
             if (ModelState.IsValid)
@@ -576,6 +605,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public JsonResult SaveCard(Card card)
         {
+            ViewBag.ActiveSection = "Setup";
             CommandStatus status = service.EditCard(card);
 
             if (status == CommandStatus.Success)
@@ -588,6 +618,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult DeleteCard(int? cardNo, int? emplNo)
         {
+            ViewBag.ActiveSection = "Setup";
             if (cardNo == null || emplNo == null)
                 return RedirectToAction("ViewCards");
 
@@ -601,17 +632,20 @@ namespace WebFrontEnd.Controllers
         #region Locations
         public ActionResult ViewLocations()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetLocations());
         }
 
         public ActionResult AddLocation()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(new Location());
         }
 
         [HttpPost]
         public ActionResult AddLocation(Location info)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 if (!service.AddLocation(info))
@@ -628,6 +662,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditLocation(int? id)
         {
+            ViewBag.ActiveSection = "Setup";
             if (id == null)
                 return RedirectToAction("ViewLocations");
 
@@ -642,6 +677,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditLocation(Location info)
         {
+            ViewBag.ActiveSection = "Setup";
             if (ModelState.IsValid)
             {
                 if (!service.EditLocation(info))
@@ -659,6 +695,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public JsonResult SaveLocation(Location model)
         {
+            ViewBag.ActiveSection = "Setup";
             if (service.EditLocation(model))
             {
                 return Json(new { success = true, message = "Location saved successfully." });
@@ -672,11 +709,13 @@ namespace WebFrontEnd.Controllers
         #region Shifts
         public ActionResult ViewShifts()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetShifts());
         }
 
         public ActionResult AddShift()
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.RoundRules = roundRules;
             ViewBag.YesNo = yesNo;
             Shift info = new Shift();
@@ -687,6 +726,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddShift(Shift info)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.RoundRules = roundRules;
             ViewBag.YesNo = yesNo;
 
@@ -701,6 +741,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult EditShift(int? shiftNo)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.RoundRules = roundRules;
             ViewBag.YesNo = yesNo;
 
@@ -718,6 +759,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult EditShift(Shift info)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.RoundRules = roundRules;
             ViewBag.YesNo = yesNo;
 
@@ -733,6 +775,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public JsonResult SaveShift(Shift model)
         {
+            ViewBag.ActiveSection = "Setup";
             Shift shift = service.GetShift(model.ShiftNo);
             shift.Name = model.Name;
 
@@ -749,11 +792,13 @@ namespace WebFrontEnd.Controllers
         #region Supervisors
         public ActionResult ViewSupervisors()
         {
+            ViewBag.ActiveSection = "Setup";
             return View(service.GetSupervisors());
         }
 
         public ActionResult DemoteSupervisor(int id)
         {
+            ViewBag.ActiveSection = "Setup";
             service.DemoteSupervisor(id);
 
             return RedirectToAction("ViewSupervisors");
@@ -761,6 +806,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult AddSupervisor()
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
 
             return View(new Supervisor());
@@ -769,6 +815,7 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public ActionResult AddSupervisor(Supervisor sup)
         {
+            ViewBag.ActiveSection = "Setup";
             ViewBag.Emps = service.GetEmployees().Where(e => (e.Category != null && e.Category.Trim().ToUpper() != "SUPER")).OrderBy(e => e.FullName).ToList();
 
             if (ModelState.IsValid)

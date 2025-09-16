@@ -144,7 +144,7 @@
                                 @if ((User as ClaimsPrincipal).IsReadWrite())
                                 {
                                     <td style="position: sticky; right: 0;">
-                                        <a class="btn btn-warning" href="@Url.Action("EditEmployee", new { id = item.EmployeeID })">
+                                        <a class="btn btn-warning" href="@Url.Action("EditEmployee", "Setup", new { id = item.EmployeeID })">
                                             <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
                                         </a>
                                     </td>

@@ -27,7 +27,7 @@ namespace Repository
         {
             List<Job> functions = new List<Job>();
 
-            DataTable dt = db.GetData("spGetFunctionsWithNames");
+            DataTable dt = db.GetData("TT_spGetFunctionsWithNames");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -87,7 +87,7 @@ namespace Repository
         {
             List<Supervisor> info = new List<Supervisor>();
 
-            DataTable dt = db.GetData("spGetSupervisors");
+            DataTable dt = db.GetData("TT_spGetSupervisors");
 
             foreach(DataRow row in dt.Rows)
             {
@@ -119,7 +119,7 @@ namespace Repository
         {
             List<Shift> info = new List<Shift>();
 
-            DataTable dt = db.GetData("spGetShifts");
+            DataTable dt = db.GetData("TT_spGetShifts");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -139,7 +139,7 @@ namespace Repository
         {
             List<Card> info = new List<Card>();
 
-            DataTable dt = db.GetData("spGetCards");
+            DataTable dt = db.GetData("TT_spGetCards");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -158,7 +158,7 @@ namespace Repository
         {
             List<PayPeriod> payPeriods = new List<PayPeriod>();
 
-            DataTable dt = db.GetData("spGetPayWeeks");
+            DataTable dt = db.GetData("TT_spGetPayWeeks");
 
             foreach (DataRow row in dt.Rows)
             {

@@ -19,6 +19,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
+            ViewBag.ActiveSection = "DashBoard";
             return RedirectToAction("Login");
         }
 
@@ -43,6 +44,7 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
+                ViewBag.ActiveSection = "DashBoard";
                 if (userID == string.Empty || password == string.Empty)
                 {
                     ViewBag.Msg = "Fields cannot be empty.";

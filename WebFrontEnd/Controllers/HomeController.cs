@@ -13,6 +13,7 @@ namespace WebFrontEnd.Controllers
     {
         public ActionResult Index()
         {
+            ViewBag.ActiveSection = "DashBoard";
             return View();
         }
     }

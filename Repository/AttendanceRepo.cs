@@ -28,7 +28,7 @@ namespace Repository
                 new ParmStruct("@StatusID", SqlDbType.Int, 0, statusID, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditGroupAttendance", parms) > 0;
+            return db.SendData("TT_spEditGroupAttendance", parms) > 0;
         }
 
         public bool EditGroupAttendanceByJob(DateTime date, int functionID, int statusID)
@@ -40,7 +40,7 @@ namespace Repository
                 new ParmStruct("@StatusID", SqlDbType.Int, 0, statusID, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditGroupAttendanceByJob", parms) > 0;
+            return db.SendData("TT_spEditGroupAttendanceByJob", parms) > 0;
         }
 
         public bool EnableDisableStatus(int statusID, bool enableDisable)
@@ -51,7 +51,7 @@ namespace Repository
                 new ParmStruct("@EnableDisable", SqlDbType.Bit, 0, enableDisable, ParameterDirection.Input)
             };
 
-            return db.SendData("spEnableDisableStatus", parms) > 0;
+            return db.SendData("TT_spEnableDisableStatus", parms) > 0;
         }
 
         public DataTable GetInEmployees()
@@ -66,7 +66,7 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.Int, 0, time, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetInEmployees", parms);
+            return db.GetData("TT_spGetInEmployees", parms);
         }
 
         public DataTable GetAbsentEmployees()
@@ -79,7 +79,7 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.Int, 0, time, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetAbsentEmployees", parms);
+            return db.GetData("TT_spGetAbsentEmployees", parms);
         }
 
         public DataTable GetInEmployeesByDate(DateTime date)
@@ -94,7 +94,7 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.Int, 0, time, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetInEmployeesByDate", parms);
+            return db.GetData("TT_spGetInEmployeesByDate", parms);
         }
 
         public DataTable GetAbsentEmployeesByDate(DateTime date)
@@ -107,7 +107,7 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.Int, 0, time, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetAbsentEmployeesByDate", parms);
+            return db.GetData("TT_spGetAbsentEmployeesByDate", parms);
         }
 
         public DataTable GetInEmployeesByJob(int functionID)
@@ -123,7 +123,7 @@ namespace Repository
                 new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetInEmployeesByJob", parms);
+            return db.GetData("TT_spGetInEmployeesByJob", parms);
         }
 
         public DataTable GetAbsentEmployeesByJob(int functionID)
@@ -137,7 +137,7 @@ namespace Repository
                 new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetAbsentEmployeesByJob", parms);
+            return db.GetData("TT_spGetAbsentEmployeesByJob", parms);
         }
 
         public DataTable GetInEmployeesByJobAndDate(int functionID, DateTime date)
@@ -153,7 +153,7 @@ namespace Repository
                 new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetInEmployeesByJobAndDate", parms);
+            return db.GetData("TT_spGetInEmployeesByJobAndDate", parms);
         }
 
         public DataTable GetAbsentEmployeesByJobAndDate(int functionID, DateTime date)
@@ -167,7 +167,7 @@ namespace Repository
                 new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetAbsentEmployeesByJobAndDate", parms);
+            return db.GetData("TT_spGetAbsentEmployeesByJobAndDate", parms);
         }
 
         public DataTable GetWeeklyReportInfo(DateTime startDate, DateTime endDate)
@@ -184,7 +184,7 @@ namespace Repository
                 i++;
             }
 
-            return db.GetData("spGetWeekly", parms);
+            return db.GetData("TT_spGetWeekly", parms);
         }
 
         public DataTable GetWeeklyReportInfoByJob(DateTime startDate, DateTime endDate, int functionID)
@@ -203,14 +203,14 @@ namespace Repository
 
             parms.Add(new ParmStruct("@JobID", SqlDbType.Int, 0, functionID, ParameterDirection.Input));
 
-            return db.GetData("spGetWeeklyByJob", parms);
+            return db.GetData("TT_spGetWeeklyByJob", parms);
         }
 
         public List<Status> GetStatuses()
         {
             List<Status> statuses = new List<Status>();
 
-            DataTable dt = db.GetData("spGetStatuses");
+            DataTable dt = db.GetData("TT_spGetStatuses");
 
             foreach (DataRow row in dt.Rows)
             {
@@ -278,7 +278,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.Int, 0, attendance.StatusID, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertAttendanceRecordForAdjustment", parms) > 0;
+            return db.SendData("TT_spInsertAttendanceRecordForAdjustment", parms) > 0;
         }
 
         public Status GetStatusByID(int id)
@@ -288,7 +288,7 @@ namespace Repository
                 new ParmStruct("@StatusID", SqlDbType.Int, 0, id, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetStatusByID", parms);
+            DataTable dt = db.GetData("TT_spGetStatusByID", parms);
 
             return new Status
             {
@@ -305,7 +305,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.VarChar, 100, status.StatusName, ParameterDirection.Input)
             };
 
-            return db.SendData("spAddNewStatus", parms) > 0;
+            return db.SendData("TT_spAddNewStatus", parms) > 0;
         }
 
         public bool EditStatus(Status status)
@@ -317,7 +317,7 @@ namespace Repository
                 new ParmStruct("@Enabled", SqlDbType.Bit, 0, status.Enabled, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditStatus", parms) > 0;
+            return db.SendData("TT_spEditStatus", parms) > 0;
         }
 
         public List<AccessLevel> GetAccessLevels()
@@ -353,7 +353,7 @@ namespace Repository
                 new ParmStruct("@Access", SqlDbType.Int, 0, login.Access, ParameterDirection.Input)
             };
 
-            return db.SendData("spCreateNewAccount", parms) > 0;
+            return db.SendData("TT_spCreateNewAccount", parms) > 0;
         }
 
         public List<Attendance> GetAttendanceByDate(DateTime date)
@@ -367,7 +367,7 @@ namespace Repository
                     new ParmStruct("@Date", SqlDbType.Int, 0, iDate, ParameterDirection.Input)
                 };
 
-            DataTable dt = db.GetData("spGetAttendanceByDate", parms);
+            DataTable dt = db.GetData("TT_spGetAttendanceByDate", parms);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -392,7 +392,7 @@ namespace Repository
                     new ParmStruct("@Date", SqlDbType.Int, 0, date, ParameterDirection.Input)
                 };
 
-                DataTable dt = db.GetData("spGetAttendanceByDate", parms);
+                DataTable dt = db.GetData("TT_spGetAttendanceByDate", parms);
 
                 foreach(DataRow row in dt.Rows)
                 {
@@ -421,7 +421,7 @@ namespace Repository
                 new ParmStruct("@EndDate", SqlDbType.Int, 0, intEndDate, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetAttendanceByEmployee", parms);
+            DataTable dt = db.GetData("TT_spGetAttendanceByEmployee", parms);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -445,7 +445,7 @@ namespace Repository
                     new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
                 };
 
-            DataTable dt = db.GetData("spGetAttendanceByDateAndJob", parms);
+            DataTable dt = db.GetData("TT_spGetAttendanceByDateAndJob", parms);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -471,7 +471,7 @@ namespace Repository
                     new ParmStruct("@Job", SqlDbType.Int, 0, functionID, ParameterDirection.Input)
                 };
 
-                DataTable dt = db.GetData("spGetAttendanceByDateAndJob", parms);
+                DataTable dt = db.GetData("TT_spGetAttendanceByDateAndJob", parms);
 
                 foreach (DataRow row in dt.Rows)
                 {
@@ -493,7 +493,7 @@ namespace Repository
                 new ParmStruct("@AttendanceID", SqlDbType.Int, 0, attendanceID, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetAttendanceByID", parms);
+            DataTable dt = db.GetData("TT_spGetAttendanceByID", parms);
 
             return PopulateAttendanceObj(dt.Rows[0]);
         }
@@ -506,7 +506,7 @@ namespace Repository
                 new ParmStruct("@StatusID", SqlDbType.Int, 0, attendance.StatusID, ParameterDirection.Input)
             };
 
-            return db.SendData("spEditAttendanceRecord", parms) > 0;
+            return db.SendData("TT_spEditAttendanceRecord", parms) > 0;
         }
 
         public List<YearLongAttendance> GetAttendanceByYear(int year, int function)
@@ -534,7 +534,7 @@ namespace Repository
                         new ParmStruct("@EmplNo", SqlDbType.Int, 0, employee, ParameterDirection.Input)
                     };
 
-                    DataTable dtDaysAbsent = db.GetData("spGetAttendanceForStr", parms);
+                    DataTable dtDaysAbsent = db.GetData("TT_spGetAttendanceForStr", parms);
 
                     switch (month)
                     {
@@ -638,7 +638,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.Int, 0, 1, ParameterDirection.Input)
             };
 
-            deets.In = (int)db.GetValue("spGetIndividualAttendanceBetweenDates", parms);
+            deets.In = (int)db.GetValue("TT_spGetIndividualAttendanceBetweenDates", parms);
 
             parms = new List<ParmStruct>
             {
@@ -648,7 +648,7 @@ namespace Repository
                 new ParmStruct("@Status", SqlDbType.Int, 0, 2, ParameterDirection.Input)
             };
 
-            deets.Out = (int)db.GetValue("spGetIndividualAttendanceBetweenDates", parms);
+            deets.Out = (int)db.GetValue("TT_spGetIndividualAttendanceBetweenDates", parms);
 
             parms = new List<ParmStruct>
             {
@@ -657,13 +657,13 @@ namespace Repository
                 new ParmStruct("@EmplNo", SqlDbType.Int, 0, emplNo, ParameterDirection.Input)
             };
 
-            deets.Other = (int)db.GetValue("spGetOtherDays", parms);
+            deets.Other = (int)db.GetValue("TT_spGetOtherDays", parms);
 
             List<OtherDays> otherDays = new List<OtherDays>();
 
             if (deets.Other > 0)
             {
-                DataTable dtStatuses = db.GetData("spGetOtherDaysStatuses", parms);
+                DataTable dtStatuses = db.GetData("TT_spGetOtherDaysStatuses", parms);
 
                 foreach(DataRow row in dtStatuses.Rows)
                 {
@@ -687,7 +687,7 @@ namespace Repository
 
             List<OtherDaysCount> otherDaysCount = new List<OtherDaysCount>();
 
-            DataTable count = db.GetData("spGetOtherDaysStatusCount", parms);
+            DataTable count = db.GetData("TT_spGetOtherDaysStatusCount", parms);
 
             foreach(DataRow row in count.Rows)
             {

@@ -28,7 +28,7 @@ namespace Repository
                 new ParmStruct("@PayWeekNo", SqlDbType.Int, 0, payWeekNo, ParameterDirection.Input)
             };
 
-            db.SendData("spGeneratePayrollReportInfo", parms);
+            db.SendData("TT_spGeneratePayrollReportInfo", parms);
         }
 
         public int DoesDataExist(int payWeekNo)
@@ -38,7 +38,7 @@ namespace Repository
                 new ParmStruct("@PayWeekNo", SqlDbType.Int, 0, payWeekNo, ParameterDirection.Input)
             };
 
-            return (int)db.GetValue("spDoesPayrollDataExist", parms);
+            return (int)db.GetValue("TT_spDoesPayrollDataExist", parms);
         }
 
         public List<Payroll> GetPayrollReport(int payWeekNo)
@@ -50,7 +50,7 @@ namespace Repository
                 new ParmStruct("@PayWeekNo", SqlDbType.Int, 0, payWeekNo, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetPayrollReport", parms);
+            DataTable dt = db.GetData("TT_spGetPayrollReport", parms);
 
             foreach (DataRow row in dt.Rows)
             {
@@ -69,7 +69,7 @@ namespace Repository
                 new ParmStruct("@Date", SqlDbType.DateTime, 0, date, ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spGetPayrollReportByDay", parms);
+            DataTable dt = db.GetData("TT_spGetPayrollReportByDay", parms);
 
             foreach (DataRow row in dt.Rows)
             {

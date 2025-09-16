@@ -104,7 +104,7 @@ namespace Repository
                 new ParmStruct("@Password", SqlDbType.VarChar, 255, HashPassword(password), ParameterDirection.Input)
             };
 
-            DataTable dt = db.GetData("spValidateUser", parms);
+            DataTable dt = db.GetData("TT_spValidateUser", parms);
 
             if (dt.Rows.Count > 0)
             {
@@ -123,7 +123,7 @@ namespace Repository
                 new ParmStruct("@ID", SqlDbType.Int, 0, id, ParameterDirection.Input)
             };
 
-            return db.SendData("spUpdateLoginTime", parms) > 0;
+            return db.SendData("TT_spUpdateLoginTime", parms) > 0;
         }
 
         private string HashPassword(string password)

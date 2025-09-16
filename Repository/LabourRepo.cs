@@ -28,7 +28,7 @@ namespace Repository
                 new ParmStruct("@EndDate", SqlDbType.Date, 0, endDate, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetLabourReportDetail", parms);
+            return db.GetData("TT_spGetLabourReportDetail", parms);
         }
 
         public DataTable GetLabourReportDetailsByDate(DateTime date)
@@ -38,7 +38,7 @@ namespace Repository
                 new ParmStruct("@Date", SqlDbType.Date, 0, date, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetLabourReportDetailByDate", parms);
+            return db.GetData("TT_spGetLabourReportDetailByDate", parms);
         }
     }
 }

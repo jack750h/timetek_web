@@ -25,7 +25,7 @@ namespace Repository
                 new ParmStruct("@PayWeekNo", SqlDbType.Int, 0, payWeekNo, ParameterDirection.Input)
             };
 
-            return db.GetData("spGetCostingReportDetails", parms);
+            return db.GetData("TT_spGetCostingReportDetails", parms);
         }
     }
 }
