@@ -26,6 +26,11 @@
 
             <div class="form-horizontal w-75 mx-auto flex-row row">
                 <div class="col-12 col-md-6 mb-2">
+                    @Html.LabelFor(model => model.JobID, htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.JobID, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.JobID, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-12 col-md-6 mb-2">
                     @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label" })
                     @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
                     @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })

@@ -41,6 +41,12 @@ namespace Service
         {
             return repo.AddJob(info);
         }
+
+        public int GetNextAvailableJobID()
+        {
+            return repo.GetNextAvailableJobID();
+        }
+        
         #endregion
 
         #region Departments

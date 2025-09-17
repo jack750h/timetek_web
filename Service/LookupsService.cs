@@ -57,6 +57,26 @@ namespace Service
             return repo.GetStartDate(payWeekNo);
         }
 
+        public int GetClocksOfflineCount()
+        {
+            return repo.GetClocksOfflineCount();
+        }
+
+        public int GetScalesOfflineCount()
+        {
+            return repo.GetScalesOfflineCount();
+        }
+
+        public int GetEmpl_IN_Count()
+        {
+            return repo.GetEmpl_IN_Count();
+        }
+
+        public int GetScanQueueCount()
+        {
+            return repo.GetScanQueueCount();
+        }
+
         public string GetEndDate(int payWeekNo)
         {
             return repo.GetEndDate(payWeekNo);
@@ -80,6 +100,11 @@ namespace Service
         public List<Card> GetCards()
         {
             return repo.GetCards();
+        }
+
+        public bool FindMatchingJobID(int jobID)
+        {
+            return repo.FindMatchingJobID(jobID);
         }
     }
 }

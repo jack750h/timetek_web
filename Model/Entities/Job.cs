@@ -9,6 +9,7 @@ namespace Model
 {
     public class Job
     {
+        [Required(ErrorMessage = "A Job # is required.")]
         [Display(Name = "Job #")]
         public int JobID { get; set; }
 

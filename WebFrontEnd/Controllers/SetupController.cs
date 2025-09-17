@@ -48,6 +48,7 @@ namespace WebFrontEnd.Controllers
 
         public ActionResult Index()
         {
+            ViewBag.ActiveSection = "Setup";
             return View();
         }
 
@@ -113,9 +114,10 @@ namespace WebFrontEnd.Controllers
             ViewBag.ActiveSection = "Setup";
             ViewBag.Departments = service.GetDepartments();
             ViewBag.Locations = lookups.GetLocations();
-
+            //ViewBag.DefaultJobID = service.GetNextAvailableJobID();
             return View(new Job
             {
+                JobID = service.GetNextAvailableJobID(),
                 Enabled = true
             });
         }
@@ -129,6 +131,12 @@ namespace WebFrontEnd.Controllers
 
             if (ModelState.IsValid)
             {
+                if (lookups.FindMatchingJobID(info.JobID) == true)
+                {
+                    ViewBag.Msg = "This job number already exists. Please choose another one.";
+                    return View(info);
+                }
+
                 if (service.AddJob(info) == -1)
                 {
                     ViewBag.Msg = "There was a problem adding that job, please check your connection and try again or contact your systems administrator.";

@@ -61,6 +61,25 @@ namespace Repository
             return db.SendData("TT_spEditJob", parms) > 0;
         }
 
+        //public int AddJob(Job info)
+        //{
+        //    var _newJobID = new ParmStruct("@JobNo", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
+        //    List<ParmStruct> parms = new List<ParmStruct>
+        //    {
+        //        _newJobID,
+        //        new ParmStruct("@Description", SqlDbType.VarChar, 20, info.Description, ParameterDirection.Input),
+        //        new ParmStruct("@DepartmentNo", SqlDbType.Int, 0, info.DepartmentNo, ParameterDirection.Input),
+        //        new ParmStruct("@FKeyNo", SqlDbType.Int, 0, info.FKeyNo, ParameterDirection.Input),
+        //        new ParmStruct("@LocationID", SqlDbType.Int, 0, info.LocationId, ParameterDirection.Input),
+        //        new ParmStruct("@Enabled", SqlDbType.Char, 1, (info.Enabled ? "Y" : "N"), ParameterDirection.Input)
+        //    };
+
+        //    db.SendData("TT_spAddJob", parms);
+
+        //    return (int)_newJobID.Value;
+        //}
+
         public int AddJob(Job info)
         {
             var _newJobID = new ParmStruct("@JobNo", SqlDbType.Int, 0, null, ParameterDirection.Output);
@@ -68,6 +87,7 @@ namespace Repository
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 _newJobID,
+                 new ParmStruct("@JobID", SqlDbType.Int, 0, info.JobID, ParameterDirection.Input),
                 new ParmStruct("@Description", SqlDbType.VarChar, 20, info.Description, ParameterDirection.Input),
                 new ParmStruct("@DepartmentNo", SqlDbType.Int, 0, info.DepartmentNo, ParameterDirection.Input),
                 new ParmStruct("@FKeyNo", SqlDbType.Int, 0, info.FKeyNo, ParameterDirection.Input),
@@ -79,6 +99,20 @@ namespace Repository
 
             return (int)_newJobID.Value;
         }
+        public int GetNextAvailableJobID()
+        {
+            var _newJobID = new ParmStruct("@JobNo", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
+            db.SendData("TT_spGetNextAvailableJobID", new List<ParmStruct> { _newJobID });
+
+            if (_newJobID.Value != null && _newJobID.Value != DBNull.Value)
+            {
+                return (int)_newJobID.Value;
+            }
+
+            return 0; 
+        }
+
         #endregion
 
         #region Departments
@@ -629,7 +663,7 @@ namespace Repository
         {
             List<Supervisor> info = new List<Supervisor>();
 
-            DataTable dt = db.GetData("TT_spGetSupervisors");
+            DataTable dt = db.GetData("TT_spGetSupervisors2");
 
             foreach(DataRow row in dt.Rows)
             {

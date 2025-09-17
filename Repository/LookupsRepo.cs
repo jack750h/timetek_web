@@ -6,6 +6,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Types;
 
 namespace Repository
 {
@@ -197,6 +198,93 @@ namespace Repository
         public string GetEndDate(int payWeekNo)
         {
             return Convert.ToDateTime(db.GetValue($"SELECT EndDate FROM PayPeriod WHERE PayWeekNo = {payWeekNo}", null, CommandType.Text)).ToString("yyyy-MM-dd");
+        }
+
+        public bool FindMatchingJobID(int jobID)
+        {
+            try
+            {
+                var jobIDParam = new ParmStruct("@JobID", SqlDbType.Int, 0, jobID, ParameterDirection.Input);
+                var countParam = new ParmStruct("@Count", SqlDbType.Int, 0, null, ParameterDirection.Output);
+
+                var parameters = new List<ParmStruct> { jobIDParam, countParam };
+
+                db.SendData("TT_spCheckJobIDExists", parameters);
+
+                return countParam.Value != null && Convert.ToInt32(countParam.Value) > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public int GetClocksOfflineCount()
+        {
+            try
+            {
+                var countParam = new ParmStruct("@Count", SqlDbType.Int, 0, null, ParameterDirection.Output);
+                var parameters = new List<ParmStruct> { countParam };
+
+                db.SendData("TT_spGetClocksOfflineCount", parameters);
+
+                return countParam.Value != null ? Convert.ToInt32(countParam.Value) : 0;
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        public int GetScalesOfflineCount()
+        {
+            try
+            {
+                var countParam = new ParmStruct("@Count", SqlDbType.Int, 0, null, ParameterDirection.Output);
+                var parameters = new List<ParmStruct> { countParam };
+
+                db.SendData("TT_spGetScalesOfflineCount", parameters);
+
+                return countParam.Value != null ? Convert.ToInt32(countParam.Value) : 0;
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        public int GetEmpl_IN_Count()
+        {
+            try
+            {
+                var countParam = new ParmStruct("@Count", SqlDbType.Int, 0, null, ParameterDirection.Output);
+                var parameters = new List<ParmStruct> { countParam };
+
+                db.SendData("TT_spGetEmpl_IN_Count", parameters);
+
+                return countParam.Value != null ? Convert.ToInt32(countParam.Value) : 0;
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        public int GetScanQueueCount()
+        {
+            try
+            {
+                var countParam = new ParmStruct("@Count", SqlDbType.Int, 0, null, ParameterDirection.Output);
+                var parameters = new List<ParmStruct> { countParam };
+
+                db.SendData("TT_spGetScanQueueCount", parameters);
+
+                return countParam.Value != null ? Convert.ToInt32(countParam.Value) : 0;
+            }
+            catch
+            {
+                return 0;
+            }
         }
     }
 }

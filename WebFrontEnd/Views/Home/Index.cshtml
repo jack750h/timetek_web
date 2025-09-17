@@ -19,8 +19,8 @@
         <div class="card">
             <div class="card-body text-center">
                 <i class="fas fa-clock fa-2x text-primary mb-2"></i>
-                <h5 class="card-title">Active Clocks</h5>
-                <h3 class="text-primary">42</h3>
+                <h5 class="card-title">Clocks Offline</h5>
+                <h3 class="text-primary">@ViewBag.ClocksOfflineCount</h3>
             </div>
         </div>
     </div>
@@ -28,8 +28,8 @@
         <div class="card">
             <div class="card-body text-center">
                 <i class="fas fa-scale-unbalanced-flip fa-2x text-success mb-2"></i>
-                <h5 class="card-title">Active Scales</h5>
-                <h3 class="text-success">18</h3>
+                <h5 class="card-title">Scales Offline</h5>
+                <h3 class="text-success">@ViewBag.ScalesOfflineCount</h3>
             </div>
         </div>
     </div>
@@ -38,7 +38,7 @@
             <div class="card-body text-center">
                 <i class="fas fa-users fa-2x text-primary mb-2"></i>
                 <h5 class="card-title">Employees IN</h5>
-                <h3 class="text-warning">8</h3>
+                <h3 class="text-warning">@ViewBag.Empl_IN_Count</h3>
             </div>
         </div>
     </div>
@@ -47,7 +47,7 @@
             <div class="card-body text-center">
                 <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
                 <h5 class="card-title">Scan Queue</h5>
-                <h3 class="text-info">2</h3>
+                <h3 class="text-info">@ViewBag.ScanQueueCount</h3>
             </div>
         </div>
     </div>
