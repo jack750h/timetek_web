@@ -193,14 +193,16 @@
                                         <i class="fas fa-gear me-1"></i> Setup
                                     </a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewCards", "Setup")"><i class="fa-solid fa-address-card sitecolor me-1"></i> Cards</a></li>
-                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewDepartments", "Setup")"><i class="fa-solid fa-building sitecolor me-1"></i> Departments</a></li>
+                                        @*<li><a class="dropdown-item fw-bold" href="@Url.Action("ViewCards", "Setup")"><i class="fa-solid fa-address-card sitecolor me-1"></i> Cards</a></li>*@
                                         <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewEmployees", "Setup")"><i class="fa-solid fa-user sitecolor me-1"></i> Employees</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewDepartments", "Setup")"><i class="fa-solid fa-building sitecolor me-1"></i> Departments</a></li>
                                         <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewJobs", "Setup")"><i class="fa-solid fa-briefcase sitecolor me-1"></i> Jobs</a></li>
-                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewLocations", "Setup")"><i class="fa-solid fa-location-dot sitecolor me-1"></i> Locations</a></li>
                                         <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewPayRates", "Setup")"><i class="fa-solid fa-money-check-dollar sitecolor me-1"></i> Pay Rates</a></li>
                                         <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewShifts", "Setup")"><i class="fa-solid fa-clock sitecolor me-1"></i> Shifts</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewLocations", "Setup")"><i class="fa-solid fa-location-dot sitecolor me-1"></i> Locations</a></li>
                                         <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewSupervisors", "Setup")"><i class="fa-solid fa-user-shield sitecolor me-1"></i> Supervisors</a></li>
+
+
                                     </ul>
                                 </li>
                                 <li class="nav-item">
@@ -333,22 +335,14 @@
                     </div>
                     <div class="modal-body">
                         <div class="row d-flex gap-4 justify-content-center">
-                            <div class="card text-center col-10 col-md-5">
+                            @*<div class="card text-center col-10 col-md-5">
                                 <div class="card-body">
                                     <a href="@Url.Action("ViewCards", "Setup")" class="stretched-link sitecolor">
                                         <i class="fas fa-address-card fa-3x"></i>
                                     </a>
                                     <h5 class="card-title fw-bold mt-2">Cards</h5>
                                 </div>
-                            </div>
-                            <div class="card text-center col-10 col-md-5">
-                                <div class="card-body">
-                                    <a href="@Url.Action("ViewDepartments", "Setup")" class="stretched-link sitecolor">
-                                        <i class="fas fa-building fa-3x"></i>
-                                    </a>
-                                    <h5 class="card-title fw-bold mt-2">Departments</h5>
-                                </div>
-                            </div>
+                            </div>*@
                             <div class="card text-center col-10 col-md-5">
                                 <div class="card-body">
                                     <a href="@Url.Action("ViewEmployees", "Setup")" class="stretched-link sitecolor">
@@ -359,18 +353,19 @@
                             </div>
                             <div class="card text-center col-10 col-md-5">
                                 <div class="card-body">
+                                    <a href="@Url.Action("ViewDepartments", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-building fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Departments</h5>
+                                </div>
+                            </div>
+
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
                                     <a href="@Url.Action("ViewJobs", "Setup")" class="stretched-link sitecolor">
                                         <i class="fas fa-briefcase fa-3x"></i>
                                     </a>
                                     <h5 class="card-title fw-bold mt-2">Jobs</h5>
-                                </div>
-                            </div>
-                            <div class="card text-center col-10 col-md-5">
-                                <div class="card-body">
-                                    <a href="@Url.Action("ViewLocations", "Setup")" class="stretched-link sitecolor">
-                                        <i class="fas fa-location-dot fa-3x"></i>
-                                    </a>
-                                    <h5 class="card-title fw-bold mt-2">Locations</h5>
                                 </div>
                             </div>
                             @if ((User as ClaimsPrincipal).IsReadWrite())
@@ -390,6 +385,14 @@
                                         <i class="fas fa-clock fa-3x"></i>
                                     </a>
                                     <h5 class="card-title fw-bold mt-2">Shifts</h5>
+                                </div>
+                            </div>
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewLocations", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-location-dot fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Locations</h5>
                                 </div>
                             </div>
                             <div class="card text-center col-10 col-md-5">
