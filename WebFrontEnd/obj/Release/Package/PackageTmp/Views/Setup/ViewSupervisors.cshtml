@@ -1,4 +1,7 @@
-﻿@model IEnumerable<Model.Supervisor>
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.Supervisor>
 
 @{
     ViewBag.Title = "View Supervisors";
@@ -17,9 +20,16 @@
         <hr class="mb-3" />
 
         <div class="d-flex justify-content-between mb-3">
-            <a class="btn btn-success" href="@Url.Action("AddSupervisor")">
-                <i class="fa-solid fa-user-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Supervisor</span>
-            </a>
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddSupervisor")">
+                    <i class="fa-solid fa-user-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Supervisor</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
 
             <button id="filterDropdown_Button" class="btn btn-secondary">
                 <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
@@ -46,7 +56,7 @@
 
         @if (Model.Count() > 0)
         {
-            <div style="width:100%; height:50vh; overflow:scroll;">
+            <div style="width:100%; height:100%; overflow:scroll;">
                 <table class="table">
                     <thead>
                         <tr class="sticky-top">
@@ -56,7 +66,10 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.FullName)
                             </th>
-                            <th style="position: sticky; right: 0;"></th>
+                            @if ((User as ClaimsPrincipal).IsAdmin())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
@@ -69,11 +82,14 @@
                                 <td>
                                     <span name="FullName">@Html.DisplayFor(modelItem => item.FullName)</span>
                                 </td>
-                                <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
-                                    <a class="btn btn-danger" href="@Url.Action("DemoteSupervisor", new { id = item.EmplNo })" onclick="return confirm('Are you sure you want to demote this supervisor?')">
-                                        <i class="fa-solid fa-user-minus"></i> <span class="d-none d-md-inline-block ms-1">Demote</span>
-                                    </a>
-                                </td>
+                                @if ((User as ClaimsPrincipal).IsAdmin())
+                                {
+                                    <td class="d-flex justify-content-end" style="position: sticky; right: 0;">
+                                        <a class="btn btn-danger" href="@Url.Action("DemoteSupervisor", new { id = item.EmplNo })" onclick="return confirm('Are you sure you want to demote this supervisor?')">
+                                            <i class="fa-solid fa-user-minus"></i> <span class="d-none d-md-inline-block ms-1">Demote</span>
+                                        </a>
+                                    </td>
+                                }
                             </tr>
                         }
                     </tbody>

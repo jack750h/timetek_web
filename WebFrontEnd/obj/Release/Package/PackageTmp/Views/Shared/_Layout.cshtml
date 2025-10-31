@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+<!DOCTYPE html>
 <html data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
@@ -9,83 +12,473 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js"></script>
-    <script src="https://kit.fontawesome.com/d37d621ca1.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js" integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js" integrity="sha512-pHVGpX7F/27yZ0ISY+VVjyULApbDlD0/X0rgGbTqCE7WFW5MezNTWG/dnhtbBuICzsd0WQPgpE4REBLv+UqChw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        /* Sidebar Styles */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bs-body-bg);
+            border-right: 1px solid var(--bs-border-color);
+            flex-shrink: 0;
+            overflow-y: auto;
+            position: fixed;
+            height: calc(100vh - 110px);
+            top: 110px;
+            left: 0;
+            z-index: 500;
+            transition: transform 0.3s ease;
+        }
+
+        /* New sidebar structure styles */
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-footer {
+            flex-shrink: 0;
+            border-top: 1px solid var(--bs-border-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .sidebar .nav-item {
+            margin: 5px 0;
+        }
+
+        .sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--bs-body-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+            .sidebar .nav-link:hover {
+                background-color: var(--bs-secondary-bg);
+                color: var(--bs-primary);
+            }
+
+            .sidebar .nav-link i {
+                margin-right: 10px;
+                width: 20px;
+                text-align: center;
+            }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            transition: margin-left 0.3s ease;
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+                .sidebar.show {
+                    transform: translateX(0);
+                }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 120px;
+            left: 15px;
+            z-index: 1001;
+            background: var(--bs-primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* Hide sidebar on login page or when user is not authenticated */
+        .hide-sidebar .sidebar {
+            display: none;
+        }
+
+        .hide-sidebar .main-content {
+            margin-left: 0;
+        }
+
+        .hide-sidebar .mobile-toggle {
+            display: none;
+        }
+
+        /* Navbar dropdowns should be above sidebar */
+        .navbar {
+            z-index: 1030;
+        }
+
+            .navbar .dropdown-menu {
+                z-index: 1040;
+            }
+
+        .navbar-collapse {
+            z-index: 1040;
+        }
+
+        /* Keep only the clean active state rules */
+        .sidebar .nav-link.active {
+            background-color: var(--bs-primary);
+            color: white !important;
+        }
+
+            .sidebar .nav-link.active i {
+                color: white !important;
+            }
+
+        /* Alternative active state with left border */
+        .sidebar .nav-link.active-alt {
+            background-color: var(--bs-primary-bg-subtle);
+            color: var(--bs-primary) !important;
+            border-left: 4px solid var(--bs-primary);
+        }
+    </style>
 </head>
-<body>
-    <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a href="@(User.Identity.IsAuthenticated ? Url.Action("Index", "Home") : Url.Action("Index", "Login"))" class="navbar-brand">
-                <img src="~/Content/Images/placeholder_timetek_logo.png" style="max-width: 200px;" />
-            </a>
-            @if (User.Identity.IsAuthenticated)
-            {
+<body class="@(!User.Identity.IsAuthenticated ? "hide-sidebar" : "")">
+    <div class="main-layout">
+        <!-- Existing Navbar -->
+        <nav class="navbar navbar-expand-sm">
+            <div class="container-fluid">
+                <a href="@(User.Identity.IsAuthenticated ? Url.Action("Index", "Home") : Url.Action("Login", "Account"))" class="navbar-brand">
+                    <img class="timetek-logo" src="~/Content/Images/timetek_dark.png" style="max-width: 200px;" />
+                </a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#timetekNav">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+
                 <div class="collapse navbar-collapse" id="timetekNav">
                     <ul class="navbar-nav me-auto">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            if ((User as ClaimsPrincipal).IsAdmin())
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-gear me-1"></i> Setup
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        @*<li><a class="dropdown-item fw-bold" href="@Url.Action("ViewCards", "Setup")"><i class="fa-solid fa-address-card sitecolor me-1"></i> Cards</a></li>*@
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewEmployees", "Setup")"><i class="fa-solid fa-user sitecolor me-1"></i> Employees</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewDepartments", "Setup")"><i class="fa-solid fa-building sitecolor me-1"></i> Departments</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewJobs", "Setup")"><i class="fa-solid fa-briefcase sitecolor me-1"></i> Jobs</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewPayRates", "Setup")"><i class="fa-solid fa-money-check-dollar sitecolor me-1"></i> Pay Rates</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewShifts", "Setup")"><i class="fa-solid fa-clock sitecolor me-1"></i> Shifts</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewLocations", "Setup")"><i class="fa-solid fa-location-dot sitecolor me-1"></i> Locations</a></li>
+                                        <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewSupervisors", "Setup")"><i class="fa-solid fa-user-shield sitecolor me-1"></i> Supervisors</a></li>
+
+
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="@Url.Action("ViewAccounts", "Account")" class="nav-link fw-bold">
+                                        <i class="fas fa-user-lock me-1"></i> Accounts
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto">
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle fw-bold" href="#" role="button" data-bs-toggle="dropdown">
-                                <i class="fas fa-gear me-1"></i> Setup
+                                <i class="fas fa-gear me-1"></i> Settings
                             </a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewCards", "Setup")"><i class="fa-solid fa-address-card sitecolor me-1"></i> Cards</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewDepartments", "Setup")"><i class="fa-solid fa-building sitecolor me-1"></i> Departments</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewEmployees", "Setup")"><i class="fa-solid fa-user sitecolor me-1"></i> Employees</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewJobs", "Setup")"><i class="fa-solid fa-briefcase sitecolor me-1"></i> Jobs</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewLocations", "Setup")"><i class="fa-solid fa-location-dot sitecolor me-1"></i> Locations</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewPayRates", "Setup")"><i class="fa-solid fa-money-check-dollar sitecolor me-1"></i> Pay Rates</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewShifts", "Setup")"><i class="fa-solid fa-clock sitecolor me-1"></i> Shifts</a></li>
-                                <li><a class="dropdown-item fw-bold" href="@Url.Action("ViewSupervisors", "Setup")"><i class="fa-solid fa-user-shield sitecolor me-1"></i> Supervisors</a></li>
+                            <ul class="dropdown-menu @(!User.Identity.IsAuthenticated ? "dropdown-menu-end" : "")">
+                                <li><a id="themeSwitch" class="dropdown-item fw-bold clickable"></a></li>
+                                <li>
+                                    <a id="toggleHelpButton" class="dropdown-item fw-bold clickable">
+                                        <i class="fas fa-eye-slash me-1"></i> Toggle Help Button
+                                    </a>
+                                </li>
                             </ul>
                         </li>
-                    </ul>
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <p class="nav-link fw-bold mb-0">
-                                <i class="fas fa-user me-1"></i> @User.Identity.Name
-                            </p>
-                        </li>
-                        <li class="nav-item">
-                            <a href="@Url.Action("Logout", "Login")" class="nav-link fw-bold">
-                                <i class="fas fa-key me-1"></i> Logout
-                            </a>
-                        </li>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <p class="nav-link fw-bold mb-0">
+                                    <i class="fas fa-user me-1"></i> @User.Identity.Name
+                                </p>
+                            </li>
+                            <li class="nav-item">
+                                <a href="@Url.Action("Logout", "Account")" class="nav-link fw-bold">
+                                    <i class="fas fa-key me-1"></i> Logout
+                                </a>
+                            </li>
+                        }
                     </ul>
                 </div>
-            }
-        </div>
-    </nav>
-
-    <div class="container body-content">
-        <div class="my-3">
-            @RenderBody()
-        </div>
-        <div class="card">
-            <div class="card-body">
-                <footer style="text-align:center;">
-                    <p style="margin: 0 auto;">
-                        <b>
-                            &copy; @DateTime.Now.Year -
-                            <a href="https://www.advateksystems.ca/" target="_blank" rel="noopener noreferrer">
-                                <img src="~/Content/Images/advatek_long.png" width="150" />
-                            </a>
-                        </b>
-                    </p>
-                </footer>
             </div>
+        </nav>
+
+        <!-- Content Wrapper with Sidebar -->
+        <div class="content-wrapper">
+            <!-- Mobile toggle button -->
+            @if (User.Identity.IsAuthenticated)
+            {
+                <button class="mobile-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Sidebar Navigation with Footer -->
+                <nav class="sidebar" id="sidebar">
+                    <div class="sidebar-content">
+                        <!-- Menu Items -->
+                        <div class="sidebar-menu">
+                            <ul class="nav flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewBag.ActiveSection == "DashBoard" ? "active" : "")" href="@Url.Action("Index", "Home")">
+                                        <i class="fas fa-user sitecolor"></i>
+                                        <span>DashBoard</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewBag.ActiveSection == "QuickView" ? "active" : "")" href="@Url.Action("Index", "DashBoard")">
+                                        <i class="fas fa-user sitecolor"></i>
+                                        <span>Quick View (Hours)</span>
+                                    </a>
+                                </li>
+                                @if ((User as ClaimsPrincipal).IsAdmin())
+                                {
+                                    <li class="nav-item">
+                                        <a class="nav-link @(ViewBag.ActiveSection == "Setup" ? "active" : "")" href="#" data-bs-toggle="modal" data-bs-target="#setupModal">
+                                            <i class="fas fa-user-nurse sitecolor"></i>
+                                            <span>Setup</span>
+                                        </a>
+                                    </li>
+                                }
+
+                            </ul>
+                        </div>
+
+                        <!-- Sidebar Footer -->
+                        <div class="sidebar-footer">
+                            <!-- Help Button -->
+                            <div class="mb-3">
+                                <a href="https://advateksupport.azurewebsites.net/" class="btn btn-primary btn-sm w-100">
+                                    Help ?
+                                </a>
+                            </div>
+
+                            <!-- Footer Content -->
+                            <div class="text-center">
+                                <small class="text-muted">
+                                    &copy; @DateTime.Now.Year<br>
+                                    <a href="https://www.advateksystems.ca/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+                                        <img class="advatek-logo" src="~/Content/Images/advatek_dark.png" width="120" />
+                                    </a>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            }
+
+            <!-- Main Content Area - Footer removed -->
+            <main class="main-content">
+                <div class="container body-content">
+                    <div class="my-3">
+                        @RenderBody()
+                    </div>
+                </div>
+            </main>
         </div>
     </div>
 
+    <!-- Setup Modal -->
+    @if ((User as ClaimsPrincipal).IsAdmin())
+    {
+        <div class="modal fade" id="setupModal" tabindex="-1" aria-labelledby="setupModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="setupModalLabel">
+                            <i class="fas fa-cogs me-2 sitecolor"></i><span class="fw-bold">Setup</span>
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row d-flex gap-4 justify-content-center">
+                            @*<div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewCards", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-address-card fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Cards</h5>
+                                </div>
+                            </div>*@
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewEmployees", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-user fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Employees</h5>
+                                </div>
+                            </div>
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewDepartments", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-building fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Departments</h5>
+                                </div>
+                            </div>
+
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewJobs", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-briefcase fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Jobs</h5>
+                                </div>
+                            </div>
+                            @if ((User as ClaimsPrincipal).IsReadWrite())
+                            {
+                                <div class="card text-center col-10 col-md-5">
+                                    <div class="card-body">
+                                        <a href="@Url.Action("ViewPayRates", "Setup")" class="stretched-link sitecolor">
+                                            <i class="fas fa-money-check-dollar fa-3x"></i>
+                                        </a>
+                                        <h5 class="card-title fw-bold mt-2">Pay Rates</h5>
+                                    </div>
+                                </div>
+                            }
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewShifts", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-clock fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Shifts</h5>
+                                </div>
+                            </div>
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewLocations", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-location-dot fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Locations</h5>
+                                </div>
+                            </div>
+                            <div class="card text-center col-10 col-md-5">
+                                <div class="card-body">
+                                    <a href="@Url.Action("ViewSupervisors", "Setup")" class="stretched-link sitecolor">
+                                        <i class="fas fa-user-shield fa-3x"></i>
+                                    </a>
+                                    <h5 class="card-title fw-bold mt-2">Supervisors</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Your existing scripts -->
     <script>
-        $(function () {
-            $('[data-bs-toggle="tooltip"]').tooltip({
-                trigger: 'hover',
-                html: true
+        $(document).ready(function () {
+            const $themeButton = $('#themeSwitch');
+
+            if (localStorage.getItem("theme") === null) {
+                localStorage.setItem("theme", "dark");
+            }
+
+            const savedTheme = localStorage.getItem("theme");
+            applyTheme(savedTheme);
+
+            $themeButton.on('click', function () {
+                const currentTheme = $('html').attr('data-bs-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                applyTheme(newTheme);
+                localStorage.setItem('theme', newTheme);
             });
-            $('.phone-input').mask('(000) 000-0000');
-        })
+
+            function applyTheme(theme) {
+                $('html').attr('data-bs-theme', theme);
+
+                const timetekLogo = theme === 'light'
+                    ? '@Url.Content("~/Content/Images/timetek_light.png")'
+                    : '@Url.Content("~/Content/Images/timetek_dark.png")';
+
+                const advatekLogo = theme === 'light'
+                    ? '@Url.Content("~/Content/Images/advatek_light.png")'
+                    : '@Url.Content("~/Content/Images/advatek_dark.png")';
+
+                $(".timetek-logo").attr('src', timetekLogo);
+                $(".advatek-logo").attr('src', advatekLogo);
+
+                $themeButton
+                    .empty()
+                    .append(theme === 'light' ? $(`<i class="fas fa-moon me-1"></i> Toggle Dark Mode</span>`) : $(`<i class="fas fa-sun me-1"></i> Toggle Light Mode</span>`))
+            }
+
+            $("")
+        });
+
+        // Sidebar toggle functionality
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+
+            if (window.innerWidth <= 768 && sidebar && toggle &&
+                !sidebar.contains(event.target) &&
+                !toggle.contains(event.target)) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+
+    <script>
+        function convertDate(date) {
+            if (date && typeof date === "string" && date.startsWith("/Date(")) {
+                const timestamp = parseInt(date.replace("/Date(", "").replace(")/", ""), 10);
+                return new Date(timestamp);
+            }
+
+            console.log("Invalid date.");
+            return new Date();
+        }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

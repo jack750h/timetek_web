@@ -4,499 +4,541 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
 -->
 <Project>
   <PropertyGroup>
-    <_PublishTargetUrl>C:\Users\MikeWilson\Desktop\KildareTimeWin</_PublishTargetUrl>
-    <History>True|2025-01-27T17:42:50.9546125Z||;True|2025-01-22T14:07:36.1383859-04:00||;</History>
+    <_PublishTargetUrl>C:\Advatek\Projects\WebPub\TimeTek</_PublishTargetUrl>
+    <History>True|2025-10-30T15:59:54.8230162Z;True|2025-09-25T12:57:06.4508001-03:00;True|2025-01-27T13:42:50.9546125-04:00;True|2025-01-22T14:07:36.1383859-04:00;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/DAL.dll">
-      <publishTime>01/27/2025 13:42:48</publishTime>
+      <publishTime>10/30/2025 12:59:52</publishTime>
     </File>
     <File Include="bin/DAL.pdb">
-      <publishTime>01/27/2025 13:42:48</publishTime>
+      <publishTime>10/30/2025 12:59:52</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/de/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/EnvDTE.dll">
-      <publishTime>04/04/2024 09:21:12</publishTime>
+      <publishTime>06/11/2024 09:04:59</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/es/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/fr/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/it/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ja/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ko/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
-      <publishTime>07/08/2020 18:52:58</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
+    </File>
+    <File Include="bin/Microsoft.MSXML.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>08/25/2025 16:56:39</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>08/25/2025 16:56:39</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>08/25/2025 16:56:39</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.Common.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.DataVisualization.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.Design.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.ProcessingObjectModel.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.WebDesign.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.WebForms.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.ReportViewer.WinForms.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Microsoft.SqlServer.Types.dll">
-      <publishTime>09/27/2018 06:33:46</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
+    </File>
+    <File Include="bin/Microsoft.VisualStudio.OLE.Interop.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
+    </File>
+    <File Include="bin/Microsoft.VisualStudio.Shell.Interop.8.0.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
+    </File>
+    <File Include="bin/Microsoft.VisualStudio.Shell.Interop.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
+    </File>
+    <File Include="bin/Microsoft.VisualStudio.TextManager.Interop.8.0.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
+    </File>
+    <File Include="bin/Microsoft.VisualStudio.TextManager.Interop.dll">
+      <publishTime>06/11/2024 09:04:59</publishTime>
     </File>
     <File Include="bin/Microsoft.Web.Infrastructure.dll">
-      <publishTime>04/11/2022 16:09:46</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Model.dll">
-      <publishTime>01/27/2025 13:42:48</publishTime>
+      <publishTime>09/25/2025 12:56:59</publishTime>
+    </File>
+    <File Include="bin/Model.dll.config">
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Model.pdb">
-      <publishTime>01/27/2025 13:42:48</publishTime>
+      <publishTime>09/25/2025 12:56:59</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/pt/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Reports/AttendanceReport.rdlc">
-      <publishTime>10/21/2024 15:39:45</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Reports/CostingReport.rdlc">
-      <publishTime>10/21/2024 15:39:45</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Reports/LabourReport.rdlc">
-      <publishTime>10/21/2024 15:39:45</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Reports/PayrollReport.rdlc">
-      <publishTime>10/21/2024 15:39:45</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Reports/PayrollReport2.rdlc">
-      <publishTime>10/21/2024 15:39:45</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Reports/WeeklyReport.rdlc">
-      <publishTime>10/21/2024 15:39:46</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/ReportViewerForMvc.dll">
-      <publishTime>01/08/2018 12:18:56</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Repository.dll">
-      <publishTime>01/27/2025 13:42:49</publishTime>
+      <publishTime>10/30/2025 12:59:52</publishTime>
+    </File>
+    <File Include="bin/Repository.dll.config">
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Repository.pdb">
-      <publishTime>01/27/2025 13:42:49</publishTime>
+      <publishTime>10/30/2025 12:59:52</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe">
-      <publishTime>05/18/2020 22:51:56</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/csc.exe.config">
-      <publishTime>05/18/2020 22:51:56</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/csc.rsp">
-      <publishTime>05/18/2020 22:40:20</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/csi.exe">
-      <publishTime>05/18/2020 22:52:16</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/csi.exe.config">
-      <publishTime>05/18/2020 22:52:16</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/csi.rsp">
-      <publishTime>05/18/2020 22:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
-      <publishTime>05/18/2020 22:47:18</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
-      <publishTime>05/18/2020 22:51:40</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
-      <publishTime>05/18/2020 22:51:58</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
-      <publishTime>05/18/2020 22:49:16</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
-      <publishTime>05/18/2020 22:49:32</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
-      <publishTime>05/18/2020 22:50:04</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
-      <publishTime>05/18/2020 22:40:20</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
-      <publishTime>12/04/2017 21:36:44</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
-      <publishTime>12/04/2017 21:36:44</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.Managed.Core.targets">
-      <publishTime>05/18/2020 22:40:20</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
-      <publishTime>05/18/2020 22:40:20</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Buffers.dll">
-      <publishTime>07/19/2017 14:01:28</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Collections.Immutable.dll">
-      <publishTime>05/15/2018 17:29:34</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Memory.dll">
-      <publishTime>04/17/2019 20:24:34</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Numerics.Vectors.dll">
-      <publishTime>07/19/2017 14:01:36</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Reflection.Metadata.dll">
-      <publishTime>05/15/2018 17:29:44</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Runtime.CompilerServices.Unsafe.dll">
-      <publishTime>11/15/2019 12:37:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
-      <publishTime>11/29/2018 19:39:18</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/System.Threading.Tasks.Extensions.dll">
-      <publishTime>06/18/2019 16:08:48</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.exe">
-      <publishTime>05/18/2020 22:50:06</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.exe.config">
-      <publishTime>05/18/2020 22:50:06</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/vbc.rsp">
-      <publishTime>05/18/2020 22:40:26</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe">
-      <publishTime>05/18/2020 22:52:02</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/roslyn/VBCSCompiler.exe.config">
-      <publishTime>05/18/2020 22:52:02</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/ru/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/Service.dll">
-      <publishTime>01/27/2025 13:42:49</publishTime>
+      <publishTime>10/30/2025 12:59:53</publishTime>
+    </File>
+    <File Include="bin/Service.dll.config">
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/Service.pdb">
-      <publishTime>01/27/2025 13:42:49</publishTime>
+      <publishTime>10/30/2025 12:59:53</publishTime>
     </File>
     <File Include="bin/SqlServerTypes/x64/msvcr120.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/SqlServerTypes/x64/SqlServerSpatial140.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/SqlServerTypes/x86/msvcr120.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/SqlServerTypes/x86/SqlServerSpatial140.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="bin/stdole.dll">
-      <publishTime>02/01/2002 21:02:02</publishTime>
+      <publishTime>06/11/2024 09:04:59</publishTime>
     </File>
     <File Include="bin/System.Web.Helpers.dll">
-      <publishTime>05/27/2022 20:41:54</publishTime>
+      <publishTime>08/25/2025 16:56:37</publishTime>
     </File>
     <File Include="bin/System.Web.Mvc.dll">
-      <publishTime>05/27/2022 20:42:20</publishTime>
+      <publishTime>08/25/2025 16:56:37</publishTime>
     </File>
     <File Include="bin/System.Web.Razor.dll">
-      <publishTime>05/27/2022 20:42:06</publishTime>
+      <publishTime>08/25/2025 16:56:37</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.Deployment.dll">
-      <publishTime>05/27/2022 20:42:46</publishTime>
+      <publishTime>08/25/2025 16:56:37</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.dll">
-      <publishTime>05/27/2022 20:42:16</publishTime>
+      <publishTime>08/25/2025 16:56:38</publishTime>
     </File>
     <File Include="bin/System.Web.WebPages.Razor.dll">
-      <publishTime>05/27/2022 20:42:50</publishTime>
+      <publishTime>08/25/2025 16:56:37</publishTime>
     </File>
     <File Include="bin/Types.dll">
-      <publishTime>01/22/2025 12:22:48</publishTime>
+      <publishTime>09/25/2025 12:54:38</publishTime>
     </File>
     <File Include="bin/Types.pdb">
-      <publishTime>01/22/2025 12:22:48</publishTime>
+      <publishTime>09/25/2025 12:54:38</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.dll">
-      <publishTime>01/27/2025 13:42:50</publishTime>
+      <publishTime>10/30/2025 12:59:53</publishTime>
     </File>
     <File Include="bin/WebFrontEnd.pdb">
-      <publishTime>01/27/2025 13:42:50</publishTime>
+      <publishTime>10/30/2025 12:59:53</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHS/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.Common.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.DataVisualization.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.Design.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.WebDesign.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.WebForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="bin/zh-CHT/Microsoft.ReportViewer.WinForms.resources.dll">
-      <publishTime>08/27/2022 18:03:58</publishTime>
+      <publishTime>08/25/2025 16:56:39</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.rtl.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.rtl.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.rtl.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-grid.rtl.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.rtl.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.rtl.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.rtl.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-reboot.rtl.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.rtl.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.rtl.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.rtl.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap-utilities.rtl.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Content/bootstrap.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.rtl.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.rtl.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.rtl.min.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/bootstrap.rtl.min.css.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/Images/advatek systems.jpg">
       <publishTime>06/17/2024 08:44:12</publishTime>
@@ -506,6 +548,15 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     </File>
     <File Include="Content/Images/advatek systemsw.png">
       <publishTime>06/17/2024 08:44:12</publishTime>
+    </File>
+    <File Include="Content/Images/advatek_dark.png">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Content/Images/advatek_light.png">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Content/Images/image_not_found.svg">
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Content/Images/loading-buffering.gif">
       <publishTime>06/17/2024 08:44:12</publishTime>
@@ -519,179 +570,218 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
     <File Include="Content/Images/New Project.png">
       <publishTime>06/17/2024 08:44:12</publishTime>
     </File>
+    <File Include="Content/Images/robot.svg">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Content/Images/timetek_dark.png">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Content/Images/timetek_light.png">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
     <File Include="Content/Site.css">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Global.asax">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="ReportViewerWebForm.aspx">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.bundle.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.bundle.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.bundle.min.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.bundle.min.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.esm.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.esm.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.esm.min.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.esm.min.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.min.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/bootstrap.min.js.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.min.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.min.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.slim.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.slim.min.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/jquery-3.6.0.slim.min.map">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Scripts/modernizr-2.8.3.js">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Scripts/vanilla-mask-input.js">
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="SqlServerTypes/readme.htm">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="SqlServerTypes/x64/msvcr120.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="SqlServerTypes/x64/SqlServerSpatial140.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="SqlServerTypes/x86/msvcr120.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="SqlServerTypes/x86/SqlServerSpatial140.dll">
-      <publishTime>06/17/2024 08:40:40</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="TTEKSQLDataSet.xsc">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="TTEKSQLDataSet.xss">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Views/Account/AddAccount.cshtml">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Views/Account/EditAccount.cshtml">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Views/Account/Login.cshtml">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Views/Account/NoPermission.cshtml">
+      <publishTime>08/25/2025 16:56:35</publishTime>
+    </File>
+    <File Include="Views/Account/ViewAccounts.cshtml">
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Attendance/AddNewStatus.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReportByDate.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReportByDateRange.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReportByDay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReportByWeek.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:35</publishTime>
     </File>
     <File Include="Views/Attendance/AttendanceReportDateRange.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/CreateAccount.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/EditAttendanceRecord.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/EditEmployeeAttendance.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/EditStatus.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/IndividualAttendanceList.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/IndividualAttendanceReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/IndividualAttendanceReportDisplay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/ReportScheduleAdjustment.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/ScheduleAdjustment.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/ScheduleAdjustmentAgain.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/StatusList.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/Testt.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/WeeklyAttendanceReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Attendance/WeeklyAttendanceReportByWeek.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Costing/CostingReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Costing/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Index.cshtml">
+      <publishTime>09/25/2025 12:54:40</publishTime>
+    </File>
+    <File Include="Views/Error/Index.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Error/NotFound.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Error/ServerError.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>10/03/2024 12:43:40</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Labour/DisplayLabourReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Labour/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Labour/LabourReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Labour/SelectDay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Login/Index.cshtml">
       <publishTime>06/17/2024 08:44:12</publishTime>
@@ -700,154 +790,181 @@ https://go.microsoft.com/fwlink/?LinkID=208121.
       <publishTime>06/17/2024 08:44:12</publishTime>
     </File>
     <File Include="Views/Payroll/DisplayPayrollReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/PayrollReport.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/PayrollReportDisplay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/PayrollReportPickFunction.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/SelectDay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Payroll/SelectPayWeek.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/AddRawScan.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/DateEmplSelect.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/DiagnosticDisplay.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/DiagnosticMenu.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/EditRawScan.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GetLatestInfo.cshtml">
-      <publishTime>01/27/2025 13:42:33</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GetScanQueue.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupAddRawScan.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupDateSelect.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupDeleteRawScans.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupEditRawScan.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupEditRawScans.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/GroupViewRawScans.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/ScanExceptions.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Scan/ViewRawScans.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddCard.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddDepartment.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddEmployee.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddFunction.cshtml">
       <publishTime>06/17/2024 08:44:12</publishTime>
     </File>
+    <File Include="Views/Setup/AddJob.cshtml">
+      <publishTime>09/25/2025 12:54:40</publishTime>
+    </File>
     <File Include="Views/Setup/AddLocation.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddPayRate.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddShift.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/AddSupervisor.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/EditDepartment.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/EditEmployee.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/EditFunction.cshtml">
       <publishTime>06/17/2024 08:44:12</publishTime>
     </File>
+    <File Include="Views/Setup/EditJob.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
     <File Include="Views/Setup/EditLocation.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/EditPayRate.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/EditShift.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Setup/EmployeeCardRegistration.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/Index.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Setup/ViewCards.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewDepartments.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewEmployees.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewFunctions.cshtml">
       <publishTime>06/17/2024 08:44:12</publishTime>
     </File>
+    <File Include="Views/Setup/ViewJobs.cshtml">
+      <publishTime>09/25/2025 12:54:40</publishTime>
+    </File>
     <File Include="Views/Setup/ViewLocations.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewPayRates.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewShifts.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
     </File>
     <File Include="Views/Setup/ViewSupervisors.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
+    </File>
+    <File Include="Views/Shared/DisplayTemplates/Enabled.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Shared/_Calendar.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Shared/_EmployeeList.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
+    </File>
+    <File Include="Views/Shared/_HoursCardList.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>10/03/2024 10:24:35</publishTime>
+      <publishTime>09/25/2025 12:54:40</publishTime>
+    </File>
+    <File Include="Views/Shared/_StatusMessage.cshtml">
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/web.config">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Views/_ViewStart.cshtml">
-      <publishTime>06/17/2024 08:44:12</publishTime>
+      <publishTime>08/25/2025 16:56:36</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>01/22/2025 14:07:34</publishTime>
+      <publishTime>09/25/2025 12:57:04</publishTime>
     </File>
   </ItemGroup>
 </Project>

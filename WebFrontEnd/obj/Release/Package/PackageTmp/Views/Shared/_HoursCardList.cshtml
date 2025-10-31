@@ -1,0 +1,123 @@
+﻿@model List<Model.Hours>
+
+@{
+    int i = 1;
+    decimal totalReg = 0;
+    decimal totalOT = 0;
+    decimal totalBon = 0;
+    decimal totalSun = 0;
+    decimal totalDOT = 0;
+    decimal totalHol = 0;
+    decimal overallTotal = 0;
+
+    string firstDay = Model.First().Date.ToString("MMM dd, yyyy");
+    string lastDay = Model.Last().Date.ToString("MMM dd yyyy");
+}
+
+@foreach (Model.Hours item in Model)
+{
+    <div class="card col-8 col-sm-5 col-lg-3" data-day-number="@item.Date.Day">
+        <div class="p-1">
+            <h5 class="mt-2 mb-0">@item.Date.ToString("ddd, MMM dd, yyyy")</h5>
+            <p class="my-1">Day @i</p>
+            <table class="table">
+                <tr>
+                    <td>Reg. Hrs</td>
+                    <td>@item.RegHours</td>
+                    @{
+                        totalReg += item.RegHours;
+                    }
+                </tr>
+                <tr>
+                    <td>OT. Hrs</td>
+                    <td>@item.OTHours</td>
+                    @{
+                        totalOT += item.OTHours;
+                    }
+                </tr>
+                <tr>
+                    <td>Bon. Hrs</td>
+                    <td>@item.BonHours</td>
+                    @{
+                        totalBon += item.BonHours;
+                    }
+                </tr>
+                <tr>
+                    <td>Sun. Hrs</td>
+                    <td>@item.SunHours</td>
+                    @{
+                        totalSun += item.SunHours;
+                    }
+                </tr>
+                <tr>
+                    <td>DOT. Hrs</td>
+                    <td>@item.DOTHours</td>
+                    @{
+                        totalDOT += item.DOTHours;
+                    }
+                </tr>
+                <tr>
+                    <td>Hol. Hrs</td>
+                    <td>@item.HolHours</td>
+                    @{
+                        totalHol += item.HolHours;
+                    }
+                </tr>
+                <tr>
+                    <td class="fw-bold">Total Hrs</td>
+                    <td class="fw-bold">@item.TotalHours</td>
+                    @{ 
+                        overallTotal += item.TotalHours;
+                    }
+
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    {
+        i++;
+    }
+
+}
+
+<div class="card col-8 col-sm-5 col-lg-3 border-success">
+    <div class="p-1">
+        <h5 class="mt-2 mb-0">@firstDay - @lastDay</h5>
+        <p class="my-1">@(i - 1) Days this Week</p>
+        <table class="table">
+            <tr>
+                <td>Reg. Hrs</td>
+                <td>@totalReg</td>
+            </tr>
+            <tr>
+                <td>OT. Hrs</td>
+                <td>@totalOT</td>
+            </tr>
+            <tr>
+                <td>Bon. Hrs</td>
+                <td>@totalBon</td>
+            </tr>
+            <tr>
+                <td>Sun. Hrs</td>
+                <td>@totalSun</td>
+            </tr>
+            <tr>
+                <td>DOT. Hrs</td>
+                <td>@totalDOT</td>
+            </tr>
+            <tr>
+                <td>Hol. Hrs</td>
+                <td>@totalHol</td>
+            </tr>
+            <tr>
+                <td class="fw-bold">Total Hrs</td>
+                <td class="fw-bold">@overallTotal</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    $(`[data-day-number="${selectedDate.getDate()}"]`).addClass("border-primary");
+</script>

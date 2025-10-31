@@ -43,7 +43,10 @@ namespace WebFrontEnd.Controllers
         {
             "Male",
             "Female",
-            "Other"
+            "Other",
+            "Masculin",
+            "Feminin",
+            "Autre"
         };
 
         public ActionResult Index()

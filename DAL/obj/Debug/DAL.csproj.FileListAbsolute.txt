@@ -52,3 +52,12 @@ C:\Advatek\advProjects\Advatek\TimeTek_Web\DAL\obj\Debug\DAL.csproj.CoreCompileI
 C:\Advatek\advProjects\Advatek\TimeTek_Web\DAL\obj\Debug\DAL.csproj.Up2Date
 C:\Advatek\advProjects\Advatek\TimeTek_Web\DAL\obj\Debug\DAL.dll
 C:\Advatek\advProjects\Advatek\TimeTek_Web\DAL\obj\Debug\DAL.pdb
+C:\Advatek\Projects\TimeTek_Web\DAL\bin\Debug\DAL.dll
+C:\Advatek\Projects\TimeTek_Web\DAL\bin\Debug\DAL.pdb
+C:\Advatek\Projects\TimeTek_Web\DAL\bin\Debug\Types.dll
+C:\Advatek\Projects\TimeTek_Web\DAL\bin\Debug\Types.pdb
+C:\Advatek\Projects\TimeTek_Web\DAL\obj\Debug\DAL.csproj.AssemblyReference.cache
+C:\Advatek\Projects\TimeTek_Web\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+C:\Advatek\Projects\TimeTek_Web\DAL\obj\Debug\DAL.csproj.CopyComplete
+C:\Advatek\Projects\TimeTek_Web\DAL\obj\Debug\DAL.dll
+C:\Advatek\Projects\TimeTek_Web\DAL\obj\Debug\DAL.pdb

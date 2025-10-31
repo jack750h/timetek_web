@@ -2,14 +2,33 @@
 
 :root {
     /*    --sitecolor: #AF0005;*/
-    --sitecolor: #db4549;
-/*    --sitecolor-dark: #7a0003;*/
-    --sitecolor-dark: #b23438;
+    --sitecolor: #35a8ff;
+    /*    --sitecolor-dark: #7a0003;*/
+    --sitecolor-dark: #35a8ff;
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #121212 !important;
+    --bs-body-color: #ffffff;
+}
+
+[data-bs-theme="light"] {
+    --bs-body-bg: #bdbbbb;
+    --bs-body-color: #212529;
 }
 
 body {
     font-family: "Karla", sans-serif !important;
-    background-color: #343434 !important;
+}
+
+.body-content {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.tab-content {
+    max-width: 100% !important;
+    width: 100% !important;
 }
 
 input[type=number]::-webkit-inner-spin-button,
@@ -28,21 +47,25 @@ a.sitecolor {
     transition: color ease-in-out 0.15s;
 }
 
-a.sitecolor:hover {
-    color: var(--sitecolor-dark);
-}
+    a.sitecolor:hover {
+        color: var(--sitecolor-dark);
+    }
 
 button.site-tab {
     color: var(--sitecolor);
     font-weight: bold;
 }
 
-button.site-tab:hover {
-    color: var(--sitecolor-dark);
-    font-weight: bold;
-}
+    button.site-tab:hover {
+        color: var(--sitecolor-dark);
+        font-weight: bold;
+    }
 
-button.site-tab.active {
-    color: black;
-    font-weight: bolder;
+    button.site-tab.active {
+        color: black;
+        font-weight: bolder;
+    }
+
+.clickable {
+    cursor: pointer;
 }

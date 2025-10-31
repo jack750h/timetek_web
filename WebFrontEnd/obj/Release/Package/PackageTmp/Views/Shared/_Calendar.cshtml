@@ -1,0 +1,136 @@
+﻿<div class="d-flex justify-content-between my-1">
+    <button id="prevMonth" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Previous</button>
+    <h4 id="monthLabel" class="text-center"></h4>
+    <button id="nextMonth" class="btn btn-outline-primary btn-sm">Next <i class="fa-solid fa-arrow-right ms-1"></i></button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered text-center">
+        <thead>
+            <tr>
+                <th>Sun</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+            </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+    </table>
+</div>
+
+<script>
+    let currentDate = new Date();
+
+    function renderCalendar(date, highlightDate = null) {
+        selectedDate = highlightDate ? highlightDate : null;
+
+        toggleWorkedButtons();
+
+        currentDate.setMonth(date.getMonth());
+        currentDate.setFullYear(date.getFullYear());
+
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const startDay = firstDay.getDay();
+        const daysInMonth = lastDay.getDate();
+
+        $("#monthLabel").text(date.toLocaleString('default', { month: 'long', year: 'numeric' }));
+
+        let html = "";
+        let day = 1;
+
+        for (let week = 0; week < 6; week++) {
+            let row = "<tr>";
+            let hasDay = false;
+
+            for (let dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++) {
+                if (week === 0 && dayOfWeek < startDay) {
+                    row += "<td></td>";
+                } else if (day > daysInMonth) {
+                    row += "<td></td>";
+                } else {
+                    const isSelected =
+                        highlightDate &&
+                        day === highlightDate.getDate() &&
+                        month === highlightDate.getMonth() &&
+                        year === highlightDate.getFullYear();
+
+                    const selectedClass = isSelected ? "selected-day bg-primary text-white" : "";
+
+                    row += `<td class="calendar-day ${selectedClass}" data-day="${day}">${day}</td>`;
+                    day++;
+                    hasDay = true;
+                }
+            }
+
+            row += "</tr>";
+            if (hasDay) {
+                html += row;
+            } else {
+                break;
+            }
+        }
+
+        $("#calendarBody").html(html);
+
+        if (highlightDate) {
+            const selectedDay = highlightDate.getDate();
+            const selectedCell = $(`.calendar-day[data-day='${selectedDay}']`);
+            if (selectedCell.length) {
+                selectedCell.parent().children(".calendar-day").addClass("bg-secondary text-white");
+                selectedCell.removeClass("bg-secondary").addClass("selected-day bg-primary");
+
+                if (selectedEmployee) {
+                    getWeekHours();
+                }
+            }
+        }
+        else {
+            $(".time-filter-btn").removeClass("btn-primary").addClass("btn-outline-primary");
+            $("#time-filter-all").removeClass("btn-outline-primary").addClass("btn-primary");
+
+            currentFilter = "all";
+        }
+
+        filterEmployees();
+    }
+
+    function toggleWorkedButtons() {
+        const isDateSelected = selectedDate instanceof Date && !isNaN(selectedDate);
+        $(".time-filter-btn").prop("disabled", !isDateSelected);
+    }
+
+    $(document).on("click", ".calendar-day", function () {
+        $(".calendar-day").removeClass("selected-day bg-primary bg-secondary text-white");
+
+        $(this).parent().children(".calendar-day").addClass("bg-secondary text-white");
+        $(this).removeClass("bg-secondary").addClass("selected-day bg-primary");
+
+        const selectedDay = $(this).data("day");
+        selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), selectedDay);
+
+        toggleWorkedButtons();
+
+        filterEmployees();
+    });
+
+    $("#prevMonth").click(function () {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar(currentDate);
+    });
+
+    $("#nextMonth").click(function () {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar(currentDate);
+    });
+
+
+    $(document).ready(function () {
+        renderCalendar(currentDate, currentDate);
+    });
+</script>

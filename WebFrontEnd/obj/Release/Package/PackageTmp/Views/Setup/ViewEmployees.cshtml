@@ -1,4 +1,7 @@
-﻿@model IEnumerable<Model.Employee>
+﻿@using System.Security.Claims;
+@using WebFrontEnd.Utilities;
+
+@model IEnumerable<Model.Employee>
 
 @{
     ViewBag.Title = "View Employees";
@@ -16,9 +19,16 @@
         <hr class="mb-3" />
 
         <div class="d-flex justify-content-between mb-3">
-            <a class="btn btn-success" href="@Url.Action("AddEmployee")">
-                <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Employee</span>
-            </a>
+            @if ((User as ClaimsPrincipal).IsReadWrite())
+            {
+                <a class="btn btn-success" href="@Url.Action("AddEmployee")">
+                    <i class="fa-solid fa-plus"></i> <span class="d-none d-md-inline-block ms-1">Add Employee</span>
+                </a>
+            }
+            else
+            {
+                <div></div>
+            }
 
             <button id="filterDropdown_Button" class="btn btn-secondary">
                 <i class="fa-solid fa-filter"></i> <span class="d-none d-md-inline-block ms-1">Filter</span>
@@ -73,8 +83,8 @@
         @if (Model.Count() > 0)
         {
             <span class="alert alert-secondary d-inline-block d-lg-none text-center w-100">Swipe/scroll through the table to see more info!</span>
-            <div style="width:100%; height:50vh; overflow:scroll;">
-                <table class="table table-striped">
+            <div style="width:100%; height:100%; overflow:scroll;">
+                <table class="table">
                     <thead>
                         <tr class="sticky-top">
                             <th>
@@ -95,10 +105,13 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.CardNumber)
                             </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.Enabled) <i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>
+                            <th class="editable-label">
+                                @Html.DisplayNameFor(model => model.Enabled)
                             </th>
-                            <th style="position: sticky; right: 0;"></th>
+                            @if ((User as ClaimsPrincipal).IsReadWrite())
+                            {
+                                <th style="position: sticky; right: 0;"></th>
+                            }
                         </tr>
                     </thead>
                     <tbody>
@@ -116,7 +129,7 @@
                                 </td>
                                 <td>
                                     <span name='EmailAddress'>@(item.EmailAddress != null ? Html.Raw($"<a href='mailto:{item.EmailAddress}' class='sitecolor fw-bold'>{item.EmailAddress}</a>") : Html.Raw("N/A"))</span>
-</td>
+                                </td>
                                 <td>
                                     <span name="PhoneNumber">@Html.DisplayFor(modelItem => item.PhoneNumber)</span>
                                 </td>
@@ -125,14 +138,17 @@
                                 </td>
                                 <td>
                                     <div class="form-check form-switch">
-                                        <input name="Enabled" class="form-check-input enable-check" type="checkbox" role="switch" @(item.Enabled ? "checked" : "")>
+                                        <input name="Enabled" class="form-check-input enable-check" type="checkbox" role="switch" @(item.Enabled ? "checked" : "") @(!(User as ClaimsPrincipal).IsReadWrite() ? "disabled" : "")>
                                     </div>
                                 </td>
-                                <td style="position: sticky; right: 0;">
-                                    <a class="btn btn-warning" href="@Url.Action("EditEmployee", new { id = item.EmployeeID })">
-                                        <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
-                                    </a>
-                                </td>
+                                @if ((User as ClaimsPrincipal).IsReadWrite())
+                                {
+                                    <td style="position: sticky; right: 0;">
+                                        <a class="btn btn-warning" href="@Url.Action("EditEmployee", "Setup", new { id = item.EmployeeID })">
+                                            <i class="fa-solid fa-pen-to-square"></i> <span class="d-none d-md-inline-block ms-1">Edit</span>
+                                        </a>
+                                    </td>
+                                }
                             </tr>
                         }
                     </tbody>
@@ -147,9 +163,7 @@
 </div>
 
 <script>
-
     $(document).ready(function () {
-        // #region Filtering
         $(document).on("click", "#filterDropdown_Button", function (e) {
             e.preventDefault();
             $("#filterDropdown").slideToggle("fast");
@@ -224,115 +238,121 @@
 
             $("tbody tr").show();
         });
-        // #endregion
-
-        // #region Live Editing
-        $(document).on("click", ".editable", function () {
-            const name = $(this).attr("name");
-            const currentText = $(this).text().trim();
-
-            const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
-            $template.val(currentText).addClass("editable-input");
-
-            $(this).replaceWith($template);
-            $template.focus().select();
-        });
-
-        function isValidInput($input) {
-            const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
-            $('body').append($form);
-
-            $.validator.unobtrusive.parse($form);
-
-            const validator = $form.validate();
-            const isValid = $form.valid();
-            const errors = validator.errorList;
-
-            if (!isValid) {
-                errors.forEach(error => {
-                    errorMessage(error.message);
-                });
-            }
-
-            $form.remove();
-            return isValid;
-        }
-
-        $(document).on("blur", ".editable-input", function () {
-            setTimeout(() => {
-                sendRowData($(this));
-            }, 0);
-        });
-
-        $(document).on("keydown", ".editable-input", function (e) {
-            if (e.key === "Enter") {
-                $(this).blur();
-            }
-        });
-
-        $(document).on("change", ".enable-check", function () {
-            const $checkbox = $(this);
-            const $row = $checkbox.closest("tr");
-
-            sendRowData($checkbox);
-        });
-
-        function sendRowData($input) {
-            if (!isValidInput($input)) {
-                $input.focus();
-                return;
-            }
-
-            const $row = $input.closest("tr");
-            const employeeID = $row.attr("data-EmployeeID");
-            const data = { EmployeeID: employeeID };
-
-            const inputName = $input.attr("name");
-            const inputValue = $input.val();
-            data[inputName] = inputValue;
-
-            $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
-                const name = $(this).attr("name");
-                const value = $(this).text().trim();
-                data[name] = value;
-            });
-
-            $row.find(".hidden").each(function () {
-                const name = $(this).attr("name");
-                const value = $(this).text().trim();
-                data[name] = value;
-            });
-
-            $row.find("input[type='checkbox']").each(function () {
-                const name = $(this).attr("name");
-                const value = $(this).prop("checked");
-                data[name] = value;
-            });
-
-            $.ajax({
-                url: '@Url.Action("ToggleEmployee", "Setup")',
-                method: "POST",
-                contentType: "application/json",
-                data: JSON.stringify(data),
-                success: function (response) {
-                    if (response.success) {
-                        if ($input.attr("type") != "checkbox") {
-                            const escapedText = $('<div>').text(inputValue).html();
-                            const isNumber = $input.attr("type") === "number";
-                            const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
-                            $input.replaceWith($span);
-                        }
-                    } else {
-                        errorMessage(response.message);
-                        $input.focus();
-                    }
-                },
-                error: function () {
-                    errorMessage("An error occurred while saving.");
-                    $input.focus();
-                }
-            });
-        }
-        // #endregion
     });
 </script>
+
+@if ((User as ClaimsPrincipal).IsReadWrite())
+{
+    <script>
+        $(document).ready(function () {
+            $(".editable-label").append(`<i class="ms-1 fas fa-pen-to-square fa-sm sitecolor"></i>`);
+
+            $(document).on("click", ".editable", function () {
+                const name = $(this).attr("name");
+                const currentText = $(this).text().trim();
+
+                const $template = $(`#template-${name}`).clone().removeAttr("id").removeClass("template-input");
+                $template.val(currentText).addClass("editable-input");
+
+                $(this).replaceWith($template);
+                $template.focus().select();
+            });
+
+            function isValidInput($input) {
+                const $form = $('<form></form>').append($input.clone().attr("id", "tempInput"));
+                $('body').append($form);
+
+                $.validator.unobtrusive.parse($form);
+
+                const validator = $form.validate();
+                const isValid = $form.valid();
+                const errors = validator.errorList;
+
+                if (!isValid) {
+                    errors.forEach(error => {
+                        errorMessage(error.message);
+                    });
+                }
+
+                $form.remove();
+                return isValid;
+            }
+
+            $(document).on("blur", ".editable-input", function () {
+                setTimeout(() => {
+                    sendRowData($(this));
+                }, 0);
+            });
+
+            $(document).on("keydown", ".editable-input", function (e) {
+                if (e.key === "Enter") {
+                    $(this).blur();
+                }
+            });
+
+            $(document).on("change", ".enable-check", function () {
+                const $checkbox = $(this);
+                const $row = $checkbox.closest("tr");
+
+                sendRowData($checkbox);
+            });
+
+            function sendRowData($input) {
+                if (!isValidInput($input)) {
+                    $input.focus();
+                    return;
+                }
+
+                const $row = $input.closest("tr");
+                const employeeID = $row.attr("data-EmployeeID");
+                const data = { EmployeeID: employeeID };
+
+                const inputName = $input.attr("name");
+                const inputValue = $input.val();
+                data[inputName] = inputValue;
+
+                $row.find(".editable").not(`[name="${inputName}"]`).each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find(".hidden").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).text().trim();
+                    data[name] = value;
+                });
+
+                $row.find("input[type='checkbox']").each(function () {
+                    const name = $(this).attr("name");
+                    const value = $(this).prop("checked");
+                    data[name] = value;
+                });
+
+                $.ajax({
+                    url: '@Url.Action("ToggleEmployee", "Setup")',
+                    method: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(data),
+                    success: function (response) {
+                        if (response.success) {
+                            if ($input.attr("type") != "checkbox") {
+                                const escapedText = $('<div>').text(inputValue).html();
+                                const isNumber = $input.attr("type") === "number";
+                                const $span = $(`<span class="editable" name="${inputName}" ${isNumber ? 'data-number="true"' : ''}>${escapedText}</span>`);
+                                $input.replaceWith($span);
+                            }
+                        } else {
+                            errorMessage(response.message);
+                            $input.focus();
+                        }
+                    },
+                    error: function () {
+                        errorMessage("An error occurred while saving.");
+                        $input.focus();
+                    }
+                });
+            }
+        });
+    </script>
+}

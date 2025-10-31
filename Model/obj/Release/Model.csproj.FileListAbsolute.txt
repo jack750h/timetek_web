@@ -14,3 +14,13 @@ C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.cspr
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.csproj.Up2Date
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.dll
 C:\Users\DevelopmentStudent1\Desktop\KildareTimeWin\Model\obj\Release\Model.pdb
+C:\Advatek\Projects\TimeTek_Web\Model\bin\Release\Model.dll.config
+C:\Advatek\Projects\TimeTek_Web\Model\bin\Release\Model.dll
+C:\Advatek\Projects\TimeTek_Web\Model\bin\Release\Model.pdb
+C:\Advatek\Projects\TimeTek_Web\Model\bin\Release\System.Numerics.Vectors.dll
+C:\Advatek\Projects\TimeTek_Web\Model\bin\Release\System.Runtime.CompilerServices.Unsafe.dll
+C:\Advatek\Projects\TimeTek_Web\Model\obj\Release\Model.csproj.AssemblyReference.cache
+C:\Advatek\Projects\TimeTek_Web\Model\obj\Release\Model.csproj.CoreCompileInputs.cache
+C:\Advatek\Projects\TimeTek_Web\Model\obj\Release\Model.csproj.CopyComplete
+C:\Advatek\Projects\TimeTek_Web\Model\obj\Release\Model.dll
+C:\Advatek\Projects\TimeTek_Web\Model\obj\Release\Model.pdb
